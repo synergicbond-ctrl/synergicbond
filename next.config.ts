@@ -49,6 +49,7 @@ const nextConfig: NextConfig = {
     "/learn/jee-advanced/complete-notes/salt-analysis": ["./content/jee-advanced-notes/salt-analysis.html"],
     "/learn/jee-advanced/complete-notes/surface-chemistry": ["./content/jee-advanced-notes/surface-chemistry.html"],
     "/learn/jee-advanced/complete-notes/metallurgy": ["./content/jee-advanced-notes/metallurgy.html"],
+    "/learn/jee-advanced/complete-notes/s-block": ["./content/jee-advanced-notes/s-block.html"],
     "/learn/jee-advanced/complete-notes/media-gallery": ["./content/jee-advanced-notes/media-gallery.html"],
     "/learn/jee-advanced/complete-notes/alcohols-phenols-ethers": ["./content/jee-advanced-notes/alcohols-phenols-ethers.html"],
     "/learn/jee-advanced/complete-notes/polymers": ["./content/jee-advanced-notes/polymers.html"],

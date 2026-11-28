@@ -185,6 +185,7 @@ export const JEE_ADVANCED_COMPLETE_NOTES: Record<string, string> = {
   "chemistry-in-everyday-life": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/chemistry-in-everyday-life`,
   "surface-chemistry": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/surface-chemistry`,
   "metallurgy": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/metallurgy`,
+  "s-block-elements": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/s-block`,
   "qualitative-analysis": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/salt-analysis`,
   "polymers": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/polymers`,
   "environmental-chemistry": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/environmental-chemistry`,

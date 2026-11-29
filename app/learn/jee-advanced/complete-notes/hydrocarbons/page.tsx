@@ -5,7 +5,7 @@ import { NotesCardGrid } from "../_cards";
 export const metadata: Metadata = {
   title: "Hydrocarbons — JEE Advanced Complete Notes | Synergic Bond",
   description:
-    "Complete JEE Advanced hydrocarbon notes in four parts: alkanes, alkenes, alkynes and aromatic substitution (EAS and NAS).",
+    "Complete JEE Advanced hydrocarbon notes in four parts: alkanes, alkenes, alkynes and aromatic substitution (EAS and NAS), plus a 400-question EAS and NAS assignment.",
 };
 
 const B = "/learn/jee-advanced/complete-notes/hydrocarbons";
@@ -15,6 +15,7 @@ const PARTS = [
   { href: `${B}/alkenes-alkynes#part1`, title: "Alkenes", blurb: "Preparation, electrophilic and radical addition, hydroboration, oxymercuration, oxidation, ozonolysis, dienes, Diels–Alder and polymerisation." },
   { href: `${B}/alkenes-alkynes#part2`, title: "Alkynes", blurb: "Acidity and acetylides, reduction, additions, Kucherov hydration, hydroboration, oxidative cleavage, ozonolysis and reactions of acetylene." },
   { href: `${B}/aromatic-substitution`, title: "Aromatic Substitution (EAS and NAS)", blurb: "Aromaticity, the arenium-ion mechanism, nitration, sulphonation, halogenation, Friedel–Crafts, directing effects and nucleophilic aromatic substitution." },
+  { href: `${B}/aromatic-substitution-assignment`, title: "EAS and NAS Assignment (400 Questions)", blurb: "400 questions on EAS and NAS in 14 sections (single-correct, multi-correct, integer, match and subjective), with an answer key and worked solutions." },
 ];
 
 export default function HydrocarbonsCompleteNotes() {

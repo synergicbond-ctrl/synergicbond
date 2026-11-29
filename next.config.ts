@@ -67,6 +67,12 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  // Android app verification file (see app/api/android/assetlinks/route.ts).
+  async rewrites() {
+    return [
+      { source: "/.well-known/assetlinks.json", destination: "/api/android/assetlinks" },
+    ];
+  },
   async headers() {
     return [
       {

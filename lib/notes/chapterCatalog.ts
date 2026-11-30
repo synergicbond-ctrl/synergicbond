@@ -15,7 +15,7 @@
 //   mole-concept 15 · stoichiometry 9 · concentration-terms 6 · eudiometry 6 ·
 //   redox 10 lessons (15 sections) · hydrogen 8 lessons (22 chapters) ·
 //   solid-state 10 parts · periodic-table master notes · s-block-elements 18 lessons ·
-//   p-block-elements hub (2 lessons + links to Groups 13-18) · d-block-elements 10 theory parts ·
+//   p-block-elements complete notes + assignments · d-block-elements 10 theory parts ·
 //   isomerism 40 parts (169 source modules).
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -241,8 +241,8 @@ export const AUTHORED_COURSES: AuthoredCourse[] = [
     id: "hydrogen",
     syllabusId: "hydrogen",
     title: "Hydrogen",
-    href: "/notes/hydrogen",
-    lessonLabel: "8 lessons · 22 chapters",
+    href: "/learn/jee-advanced/complete-notes/hydrogen",
+    lessonLabel: "22 sections",
     premium: true,
     description: "Complete Hydrogen course covering isotopes, H₂ molecular orbitals, ortho–para hydrogen, preparation and reactions, hydrides, diborane, mechanisms, hydrogen bonding, water, heavy water and hydrogen peroxide.",
   },
@@ -316,82 +316,28 @@ export const AUTHORED_COURSES: AuthoredCourse[] = [
       "Polymer classification, chain architecture, polymerisation mechanisms, tacticity, molecular mass, plastics, rubbers, fibres, resins, biodegradable and conducting polymers.",
   },
   // ── P-block Elements ──────────────────────────────────────────────────────
-  // Hub only: block-wide trends + a final cross-group synthesis, linking out
-  // to the six dedicated Group 13-18 chapters below for every group's actual
-  // detailed chemistry (each already independently catalogued). Previously
-  // labelled "20 lessons" as if it were itself a full detailed treatment of
-  // all six groups — it never rendered a second copy of Groups 14-18 (those
-  // always redirected), and Group 13 has now been folded into the same
-  // pattern, so the label is corrected here to match reality.
+  // One complete self-contained HTML chapter for Groups 13-18 (replaces the old
+  // /notes/p-block hub and its six group chapters, which now redirect here),
+  // plus the five group assignment PDF sets gathered on one page.
   {
     id: "p-block-elements",
     syllabusId: "p-block-elements",
-    sectionLabel: "Full block",
+    sectionLabel: "Complete notes",
     title: "P-block Elements",
-    href: "/notes/p-block",
-    lessonLabel: "2 lessons + Groups 13–18 hub",
+    href: "/learn/jee-advanced/complete-notes/p-block",
+    lessonLabel: "50 sections",
     premium: true,
-    description: "Block-wide trends across Groups 13–18 and a final cross-group decision-tree/trap-bank synthesis, with direct links into the six dedicated deep-dive chapters below for the detailed chemistry of each group.",
+    description: "Groups 13 to 18 in full: boron, carbon, nitrogen, oxygen, halogen and noble-gas families, their trends, anomalies and key compounds, with 1,581 reactions, 76 drawn diagrams, 34 live 3D molecules and 1,682 questions.",
   },
   {
-    id: "boron-family",
+    id: "p-block-assignments",
     syllabusId: "p-block-elements",
-    sectionLabel: "Group 13 deep dive",
-    title: "The Boron Family",
-    href: "/notes/boron-family",
-    lessonLabel: "13 lessons + question bank",
+    sectionLabel: "Assignments",
+    title: "P-block Assignments",
+    href: "/notes/p-block-assignments",
+    lessonLabel: "7 PDFs",
     premium: true,
-    description: "Group 13 (B, Al, Ga, In, Tl) in full: periodic trends and anomalies, the inert-pair effect, electron-deficient and multicentre bonding, borax and boric acid, boron halides, boranes and borazine, aluminium chemistry, and an integrated Q1–Q90 question bank with answer key.",
-  },
-  {
-    id: "carbon-family",
-    syllabusId: "p-block-elements",
-    sectionLabel: "Group 14 deep dive",
-    title: "The Carbon Family",
-    href: "/notes/carbon-family",
-    lessonLabel: "29 lessons",
-    premium: true,
-    description: "Group 14 (C, Si, Ge, Sn, Pb) in full: every property with increasing/decreasing/note order blocks, a MOT lens or JEE trap on each key species, energetics of the inert-pair effect, the carbon anomaly and catenation, allotropes and fullerene topology, carbides, CO/CO₂/carbonates and metal carbonyls, silicon extraction, silica, the full seven-class silicate system, glass, silicones, hydrides, halides, pπ–dπ complexes, tin/lead reaction maps, a uses section, a coverage checklist, 30 review questions with worked answers, and a full JEE question bank with answer key.",
-  },
-  {
-    id: "nitrogen-family",
-    syllabusId: "p-block-elements",
-    sectionLabel: "Group 15 deep dive",
-    title: "The Nitrogen Family",
-    href: "/notes/nitrogen-family",
-    lessonLabel: "28 lessons",
-    premium: true,
-    description: "Group 15 (N, P, As, Sb, Bi) in full: periodic trends and the inert-pair effect, the nitrogen anomaly and pπ–pπ bonding, allotropes of phosphorus, nitrides and phosphides, dinitrogen and the Haber process, ammonia, hydrazine / hydroxylamine / azides, the oxides and oxoacids of nitrogen, nitric acid and the Ostwald process, phosphine, phosphorus halides, the oxides and oxoacids of phosphorus, As/Sb/Bi comparative chemistry, one-page reaction networks, an NCERT Unit-7 ledger and an extended question-bank reaction set — with schematic structure and apparatus figures on every lesson.",
-  },
-  {
-    id: "oxygen-family",
-    syllabusId: "p-block-elements",
-    sectionLabel: "Group 16 deep dive",
-    title: "The Oxygen Family",
-    href: "/notes/oxygen-family",
-    lessonLabel: "25 lessons",
-    premium: true,
-    description: "Group 16 (O, S, Se, Te, Po) in full: periodic trends and the O-vs-S anomalies, the MO picture of O₂, ozone, the hydrides H₂E, the classification of oxides, hydrogen peroxide, allotropes of sulphur, sulphur dioxide, the oxoacids of sulphur, sulphuric acid and the Contact process, SF₆/SF₄, Se/Te/Po, one-page reaction networks, an NCERT Unit-7 ledger and an extended question-bank reaction set — with schematic structure and apparatus figures on every lesson.",
-  },
-  {
-    id: "halogen-family",
-    syllabusId: "p-block-elements",
-    sectionLabel: "Group 17 deep dive",
-    title: "The Halogen Family",
-    href: "/notes/halogen-family",
-    lessonLabel: "21 lessons",
-    premium: true,
-    description: "Group 17 (F, Cl, Br, I, At) in full: periodic trends and the fluorine anomaly, oxidising power and the ½ΔdissH + ΔegH + ΔhydH cycle, preparation of the halogens, chlorine and bleaching powder, the oxoacids of the halogens, the hydrogen halides, interhalogen compounds, pseudohalogens, one-page reaction networks, an NCERT Unit-7 ledger and an extended question-bank reaction set — with schematic structure and apparatus figures on every lesson.",
-  },
-  {
-    id: "noble-gases",
-    syllabusId: "p-block-elements",
-    sectionLabel: "Group 18 deep dive",
-    title: "The Noble Gases",
-    href: "/notes/noble-gases",
-    lessonLabel: "14 lessons",
-    premium: true,
-    description: "Group 18 (He, Ne, Ar, Kr, Xe, Rn) in full: why the noble gases are unreactive, isolation by fractional distillation of liquid air, clathrate compounds, Bartlett's discovery, the xenon fluorides and oxofluorides with full VSEPR, xenon–oxygen compounds and perxenates, compounds of krypton and radon, the uses of every noble gas, an NCERT Unit-7 ledger and an extended question-bank reaction set — with schematic structure and apparatus figures on every lesson.",
+    description: "Group 13 to 17 statement and reaction assignments with answer keys, and detailed solutions for Groups 13 and 14.",
   },
   // ── Organic Chemistry (JEE Advanced) ─────────────────────────────────────
   {
@@ -563,9 +509,9 @@ export const COURSE_GROUP_CARDS: Record<string, CourseGroupCard> = {
       "One chapter in four sections — Mole Concept (free), Stoichiometry, Concentration Terms and Eudiometry: from the mole and Avogadro constant to limiting reagent, concentration units and gas-phase analysis.",
   },
   "p-block-elements": {
-    href: "/notes/p-block",
+    href: "/learn/jee-advanced/complete-notes/p-block",
     description:
-      "The full P-block Elements route across Groups 13–18, plus six group-by-group deep dives: Boron (13), Carbon (14), Nitrogen (15), Oxygen (16), Halogen (17) and Noble Gases (18) — each with order blocks, structure and apparatus figures, an NCERT Unit-7 ledger, an extended question-bank reaction set, reaction networks, JEE traps and a coverage checklist.",
+      "Groups 13 to 18 in one complete chapter — boron, carbon, nitrogen, oxygen, halogen and noble-gas families — with 1,581 reactions, 76 drawn diagrams, 34 live 3D molecules and 1,682 questions, plus the group assignments with answer keys.",
   },
 };
 

@@ -3,19 +3,19 @@
 import React from "react";
 
 const C = {
-  dark: "#071522",
-  border: "#355876",
-  text: "#f7fbff",
-  muted: "#d2deea",
-  paper: "#f7f5ef",
-  paper2: "#eef0e7",
-  ink: "#202020",
-  blue: "#446dc2",
-  orange: "#e97818",
-  cyan: "#139ccc",
-  pink: "#efd8e5",
-  green: "#dce9cb",
-  grey: "#d7d8e4",
+  dark: "#f3f8fd",
+  border: "#89acca",
+  text: "#000408",
+  muted: "#15212d",
+  paper: "#100e08",
+  paper2: "#16180f",
+  ink: "#f4f4f4",
+  blue: "#385eac",
+  orange: "#d56d14",
+  cyan: "#33bcec",
+  pink: "#27101d",
+  green: "#273416",
+  grey: "#1b1c28",
 };
 
 function FigureShell({
@@ -34,7 +34,7 @@ function FigureShell({
         padding: "clamp(14px, 2vw, 22px)",
         border: `1px solid ${C.border}`,
         borderRadius: 22,
-        background: "linear-gradient(145deg, #17334d, #10263a)",
+        background: "linear-gradient(145deg, #e4eef7, #ebf2f9)",
         boxShadow: "0 18px 42px rgba(0,0,0,.20)",
       }}
     >
@@ -42,7 +42,7 @@ function FigureShell({
         style={{
           margin: "0 0 8px",
           color: C.text,
-          fontFamily: "Georgia, 'Times New Roman', serif",
+          fontFamily: "'Synergic Hand', Georgia, 'Times New Roman', serif",
           fontSize: "clamp(1.35rem, 2.6vw, 2rem)",
         }}
       >
@@ -179,7 +179,7 @@ export function MendeleevNCERTTableV3() {
             style={{
               textAlign: "center",
               color: C.cyan,
-              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontFamily: "'Synergic Hand', Georgia, 'Times New Roman', serif",
               fontWeight: 800,
               fontSize: 23,
               marginBottom: 10,
@@ -193,7 +193,7 @@ export function MendeleevNCERTTableV3() {
               width: "100%",
               tableLayout: "fixed",
               borderCollapse: "collapse",
-              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontFamily: "'Synergic Hand', Georgia, 'Times New Roman', serif",
             }}
           >
             <thead>
@@ -202,7 +202,7 @@ export function MendeleevNCERTTableV3() {
                   rowSpan={2}
                   style={{
                     width: 74,
-                    border: "1.5px solid #222",
+                    border: "1.5px solid #f3f3f3",
                     background: C.grey,
                     padding: 6,
                     fontSize: 14,
@@ -213,7 +213,7 @@ export function MendeleevNCERTTableV3() {
                 <th
                   colSpan={9}
                   style={{
-                    border: "1.5px solid #222",
+                    border: "1.5px solid #f3f3f3",
                     background: C.grey,
                     padding: 4,
                     fontSize: 15,
@@ -227,7 +227,7 @@ export function MendeleevNCERTTableV3() {
                   <th
                     key={group}
                     style={{
-                      border: "1.5px solid #222",
+                      border: "1.5px solid #f3f3f3",
                       background: C.grey,
                       padding: 4,
                       fontSize: 14,
@@ -244,7 +244,7 @@ export function MendeleevNCERTTableV3() {
                 <tr key={`series-${rowIndex}`}>
                   <th
                     style={{
-                      border: "1.5px solid #222",
+                      border: "1.5px solid #f3f3f3",
                       background: C.green,
                       padding: 6,
                       fontSize: 15,
@@ -258,7 +258,7 @@ export function MendeleevNCERTTableV3() {
                       key={`cell-${rowIndex}-${cellIndex}`}
                       style={{
                         height: rowIndex >= 3 && rowIndex <= 5 ? 116 : 88,
-                        border: "1.5px solid #222",
+                        border: "1.5px solid #f3f3f3",
                         background: cell.tone === "green" ? C.green : C.pink,
                         padding: "6px 4px",
                         textAlign: "center",
@@ -293,7 +293,7 @@ export function MendeleevNCERTTableV3() {
               <tr>
                 <th
                   style={{
-                    border: "1.5px solid #222",
+                    border: "1.5px solid #f3f3f3",
                     background: C.green,
                     padding: 5,
                   }}
@@ -303,7 +303,7 @@ export function MendeleevNCERTTableV3() {
                     key={oxide}
                     style={{
                       height: 70,
-                      border: "1.5px solid #222",
+                      border: "1.5px solid #f3f3f3",
                       background: index % 2 ? C.pink : C.green,
                       textAlign: "center",
                       verticalAlign: "middle",
@@ -323,7 +323,7 @@ export function MendeleevNCERTTableV3() {
             style={{
               textAlign: "center",
               marginTop: 8,
-              color: "#333",
+              color: "#ededed",
               fontSize: 13,
               fontWeight: 700,
             }}
@@ -405,7 +405,7 @@ export function LotharMeyerNCERTCurveV3() {
             x={width / 2}
             y="42"
             textAnchor="middle"
-            fill="#d36d22"
+            fill="#dd772c"
             fontSize="31"
             fontWeight="800"
           >
@@ -419,7 +419,7 @@ export function LotharMeyerNCERTCurveV3() {
                 y1={height - bottom}
                 x2={mapX(value)}
                 y2={height - bottom + 8}
-                stroke="#7bb0bd"
+                stroke="#427784"
                 strokeWidth="2"
               />
               <text
@@ -441,7 +441,7 @@ export function LotharMeyerNCERTCurveV3() {
                 y1={mapY(value)}
                 x2={left}
                 y2={mapY(value)}
-                stroke="#7bb0bd"
+                stroke="#427784"
                 strokeWidth="2"
               />
               <text
@@ -461,7 +461,7 @@ export function LotharMeyerNCERTCurveV3() {
             y1={height - bottom}
             x2={width - right}
             y2={height - bottom}
-            stroke="#7bb0bd"
+            stroke="#427784"
             strokeWidth="2.4"
           />
           <line
@@ -469,7 +469,7 @@ export function LotharMeyerNCERTCurveV3() {
             y1={height - bottom}
             x2={left}
             y2={top}
-            stroke="#7bb0bd"
+            stroke="#427784"
             strokeWidth="2.4"
           />
 
@@ -519,7 +519,7 @@ export function LotharMeyerNCERTCurveV3() {
             y={height / 2}
             transform={`rotate(-90 32 ${height / 2})`}
             textAnchor="middle"
-            fill="#d36d22"
+            fill="#dd772c"
             fontSize="22"
             fontWeight="800"
           >
@@ -530,7 +530,7 @@ export function LotharMeyerNCERTCurveV3() {
             x={width / 2}
             y={height - 10}
             textAnchor="middle"
-            fill="#d36d22"
+            fill="#dd772c"
             fontSize="22"
             fontWeight="800"
           >

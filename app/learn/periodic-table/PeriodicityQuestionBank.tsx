@@ -389,52 +389,52 @@ export default function PeriodicityQuestionBank() {
   return (
     <section className="qbankRoot" data-release={RELEASE}>
       <style>{`
-        .qbankRoot { color: #eef3f8; max-width: 1320px; margin: 0 auto; }
-        .qbankHero { border: 1px solid #2d4b69; border-radius: 18px; padding: 24px; margin-bottom: 22px; background: radial-gradient(circle at top right, rgba(95,212,234,.13), transparent 40%), linear-gradient(145deg, #112235, #0d1b2a); }
-        .qbankKicker { margin: 0 0 8px; color: #e8b84b; font: 800 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
-        .qbankHero h2 { margin: 0; font: 700 clamp(28px, 5vw, 46px)/1.05 Georgia, serif; }
-        .qbankHero p { color: #bfd0de; line-height: 1.7; max-width: 820px; }
+        .qbankRoot { color: #070c11; max-width: 1320px; margin: 0 auto; }
+        .qbankHero { border: 1px solid #96b4d2; border-radius: 18px; padding: 24px; margin-bottom: 22px; background: radial-gradient(circle at top right, rgba(19,127,147,.13), transparent 40%), linear-gradient(145deg, #ecf2f9, #f0f5fa); }
+        .qbankKicker { margin: 0 0 8px; color: #a67915; font: 800 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+        .qbankHero h2 { margin: 0; font: 700 clamp(28px, 5vw, 46px)/1.05 'Synergic Hand', Georgia, serif; }
+        .qbankHero p { color: #213240; line-height: 1.7; max-width: 820px; }
         .qbankJump { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 15px; }
-        .qbankJump button { border: 1px solid #355977; background: #14283b; color: #eef3f8; border-radius: 999px; padding: 9px 13px; font-weight: 750; cursor: pointer; }
-        .qbankJump button:hover { border-color: #e8b84b; color: #e8b84b; }
+        .qbankJump button { border: 1px solid #88acca; background: #eaf1f8; color: #070c11; border-radius: 999px; padding: 9px 13px; font-weight: 750; cursor: pointer; }
+        .qbankJump button:hover { border-color: #a67915; color: #a67915; }
         .qbankContent { display: grid; gap: 0; }
         .qbankContent h1, .qbankContent h2, .qbankContent h3, .qbankContent h4 { scroll-margin-top: 135px; }
-        .qbankContent h1 { margin: 44px 0 18px; padding: 16px 18px; border: 1px solid #385b79; border-radius: 14px; background: linear-gradient(90deg, rgba(232,184,75,.13), rgba(95,212,234,.07)); font: 700 clamp(24px, 4vw, 36px)/1.2 Georgia, serif; color: #fff4cc; }
-        .qbankContent h2 { margin: 34px 0 12px; font: 700 clamp(21px, 3vw, 29px)/1.25 Georgia, serif; color: #8adff0; border-bottom: 1px solid #294762; padding-bottom: 9px; }
-        .qbankContent h3 { margin: 26px 0 9px; font: 800 18px/1.3 system-ui, sans-serif; color: #e8b84b; }
-        .qbankContent h4 { margin: 20px 0 7px; color: #b9d4e8; }
-        .qbankContent p { margin: 0 0 10px; padding: 13px 15px; min-height: 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; align-content: center; row-gap: 2px; border-left: 2px solid #2e526f; border-radius: 0 10px 10px 0; background: rgba(18,34,50,.65); color: #d9e5ee; line-height: 1.65; overflow-wrap: anywhere; }
-        .qbankContent p strong { color: #fff2ba; }
-        .qbankContent code { border: 1px solid #35536c; border-radius: 5px; padding: 1px 5px; background: #091521; color: #9de8f5; }
-        .qbankQLabel { color: #ffd166; font-weight: 900; margin-right: 3px; }
-        .qbankSLabel { color: #6bffb0; font-weight: 900; margin-right: 3px; }
-        .qbankOptionLabel { color: #ff6b9d; font-weight: 900; margin-right: 3px; }
+        .qbankContent h1 { margin: 44px 0 18px; padding: 16px 18px; border: 1px solid #86a9c7; border-radius: 14px; background: linear-gradient(90deg, rgba(166,121,21,.13), rgba(19,127,147,.07)); font: 700 clamp(24px, 4vw, 36px)/1.2 'Synergic Hand', Georgia, serif; color: #332800; }
+        .qbankContent h2 { margin: 34px 0 12px; font: 700 clamp(21px, 3vw, 29px)/1.25 'Synergic Hand', Georgia, serif; color: #0f6475; border-bottom: 1px solid #9dbbd6; padding-bottom: 9px; }
+        .qbankContent h3 { margin: 26px 0 9px; font: 800 18px/1.3 'Synergic Hand', system-ui, sans-serif; color: #a67915; }
+        .qbankContent h4 { margin: 20px 0 7px; color: #173246; }
+        .qbankContent p { margin: 0 0 10px; padding: 13px 15px; min-height: 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; align-content: center; row-gap: 2px; border-left: 2px solid #90b4d1; border-radius: 0 10px 10px 0; background: rgba(238,243,249,.65); color: #111d26; line-height: 1.65; overflow-wrap: anywhere; }
+        .qbankContent p strong { color: #453800; }
+        .qbankContent code { border: 1px solid #93b1ca; border-radius: 5px; padding: 1px 5px; background: #f3f8fc; color: #0a5562; }
+        .qbankQLabel { color: #8d6200; font-weight: 900; margin-right: 3px; }
+        .qbankSLabel { color: #009445; font-weight: 900; margin-right: 3px; }
+        .qbankOptionLabel { color: #940032; font-weight: 900; margin-right: 3px; }
         .qbankMath { display: inline-block; max-width: 100%; vertical-align: middle; overflow-x: auto; overflow-y: hidden; }
         .qbankMathGroup { display: inline; }
         .qbankMathGroup .qbankMath { overflow-x: visible; }
-        .qbankRule { border: 0; border-top: 1px solid #294762; margin: 20px 0; }
-        .qbankTableWrap { overflow-x: auto; border: 1px solid #2c4b65; border-radius: 13px; margin: 13px 0 20px; background: #0d1b29; }
+        .qbankRule { border: 0; border-top: 1px solid #9dbbd6; margin: 20px 0; }
+        .qbankTableWrap { overflow-x: auto; border: 1px solid #9ab9d3; border-radius: 13px; margin: 13px 0 20px; background: #f1f6fa; }
         .qbankTable { width: 100%; min-width: 620px; border-collapse: collapse; }
-        .qbankTable th { position: sticky; top: 0; background: #173149; color: #fff0b8; text-align: left; font-size: 13px; letter-spacing: .02em; }
-        .qbankTable th, .qbankTable td { padding: 11px 12px; border-bottom: 1px solid #29465e; border-right: 1px solid #223e55; vertical-align: top; line-height: 1.55; }
+        .qbankTable th { position: sticky; top: 0; background: #e5eff7; color: #473800; text-align: left; font-size: 13px; letter-spacing: .02em; }
+        .qbankTable th, .qbankTable td { padding: 11px 12px; border-bottom: 1px solid #a1bed6; border-right: 1px solid #e1ebf3; vertical-align: top; line-height: 1.55; }
         .qbankTable tr:last-child td { border-bottom: 0; }
         .qbankTable th:last-child, .qbankTable td:last-child { border-right: 0; }
         .qbankTabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 9px; margin-top: 16px; }
-        .qbankTabs button { border: 1px solid #355977; background: #14283b; color: #cfe0ee; border-radius: 12px; padding: 10px 14px; font-weight: 750; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 7px; width: 100%; box-sizing: border-box; height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .qbankTabs button:hover { border-color: #5fd4ea; color: #eef3f8; }
-        .qbankTabs button.qbankTabActive { border-color: #e8b84b; background: linear-gradient(135deg, rgba(232,184,75,.22), rgba(95,212,234,.10)); color: #fff4cc; }
-        .qbankTabNum { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; flex: none; border-radius: 999px; background: rgba(95,212,234,.18); color: #8adff0; font-size: 11.5px; font-weight: 800; }
-        .qbankTabActive .qbankTabNum { background: rgba(232,184,75,.28); color: #fff4cc; }
-        .qbankViewTabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 18px 0 10px; border-bottom: 1px solid #24425c; padding-bottom: 12px; max-width: 460px; }
-        .qbankViewTabs button { border: 1px solid #355977; background: #101f30; color: #cfe0ee; border-radius: 10px; padding: 9px 18px; font-weight: 800; font-size: 14px; cursor: pointer; height: 42px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .qbankViewTabs button:hover { border-color: #5fd4ea; color: #eef3f8; }
-        .qbankViewTabs button.qbankViewActive { border-color: #e8b84b; background: linear-gradient(135deg, rgba(232,184,75,.22), rgba(95,212,234,.10)); color: #fff4cc; }
+        .qbankTabs button { border: 1px solid #88acca; background: #eaf1f8; color: #112230; border-radius: 12px; padding: 10px 14px; font-weight: 750; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 7px; width: 100%; box-sizing: border-box; height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .qbankTabs button:hover { border-color: #137f93; color: #070c11; }
+        .qbankTabs button.qbankTabActive { border-color: #a67915; background: linear-gradient(135deg, rgba(166,121,21,.22), rgba(19,127,147,.10)); color: #332800; }
+        .qbankTabNum { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; flex: none; border-radius: 999px; background: rgba(19,127,147,.18); color: #0f6475; font-size: 11.5px; font-weight: 800; }
+        .qbankTabActive .qbankTabNum { background: rgba(166,121,21,.28); color: #332800; }
+        .qbankViewTabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 18px 0 10px; border-bottom: 1px solid #a3c1db; padding-bottom: 12px; max-width: 460px; }
+        .qbankViewTabs button { border: 1px solid #88acca; background: #eef3f9; color: #112230; border-radius: 10px; padding: 9px 18px; font-weight: 800; font-size: 14px; cursor: pointer; height: 42px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .qbankViewTabs button:hover { border-color: #137f93; color: #070c11; }
+        .qbankViewTabs button.qbankViewActive { border-color: #a67915; background: linear-gradient(135deg, rgba(166,121,21,.22), rgba(19,127,147,.10)); color: #332800; }
         .qbankPageTabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px; margin-bottom: 18px; }
-        .qbankPageTabs button { border: 1px solid #2c4b65; background: #0f1e2c; color: #b9d4e8; border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; height: 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .qbankPageTabs button:hover { border-color: #5fd4ea; color: #eef3f8; }
-        .qbankPageTabs button.qbankPageActive { border-color: #e8b84b; background: rgba(232,184,75,.14); color: #fff4cc; }
-        .qbankPageNum { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; border-radius: 999px; background: rgba(95,212,234,.18); color: #8adff0; font-size: 10.5px; font-weight: 800; }
-        .qbankPageActive .qbankPageNum { background: rgba(232,184,75,.28); color: #fff4cc; }
+        .qbankPageTabs button { border: 1px solid #9ab9d3; background: #f0f5fa; color: #173246; border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; height: 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .qbankPageTabs button:hover { border-color: #137f93; color: #070c11; }
+        .qbankPageTabs button.qbankPageActive { border-color: #a67915; background: rgba(166,121,21,.14); color: #332800; }
+        .qbankPageNum { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; border-radius: 999px; background: rgba(19,127,147,.18); color: #0f6475; font-size: 10.5px; font-weight: 800; }
+        .qbankPageActive .qbankPageNum { background: rgba(166,121,21,.28); color: #332800; }
         @media (max-width: 650px) {
           .qbankHero { padding: 19px 15px; border-radius: 14px; }
           .qbankContent p { padding: 11px 12px; font-size: 14px; }

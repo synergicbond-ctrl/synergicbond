@@ -919,7 +919,7 @@ const HYDROGEN: NotesChapter = {
     "H₂O₂: O = −1; −1→−2 means H₂O₂ is oxidant; −1→0 means it is reductant.",
   ],
   formulaLinks: [
-    { label: "Hydrogen master reaction & data bank", href: "/notes/hydrogen", note: "Verified constants, reactions and comparison tables" },
+    { label: "Hydrogen master reaction & data bank", href: "/learn/jee-advanced/complete-notes/hydrogen", note: "Verified constants, reactions and comparison tables" },
   ],
   pyqLinks: [
     { label: "Hydrogen & Hydrides PYQs", href: "/pyq", note: "Search Hydrogen, Hydrides, H₂O₂ and Water" },
@@ -928,7 +928,7 @@ const HYDROGEN: NotesChapter = {
     { label: "Hydrogen — JEE Advanced Mastery", questions: 25, status: "coming-soon" },
   ],
   learnLinks: [
-    { label: "Open complete Hydrogen Master Notes", href: "/notes/hydrogen", note: "61 sections · 26 original diagrams · NCERT + JEE Advanced" },
+    { label: "Open complete Hydrogen Master Notes", href: "/learn/jee-advanced/complete-notes/hydrogen", note: "61 sections · 26 original diagrams · NCERT + JEE Advanced" },
   ],
 };
 

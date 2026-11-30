@@ -25,9 +25,10 @@ export const PREMIUM_LEARN_ELIGIBLE_PROGRAM_KEYS = {
   // Complete chapter notes published as self-contained HTML files under the
   // JEE Advanced track (bonding, kinetics, coordination, hydrocarbons, elimination).
   "jee-advanced-notes": ["jee-advanced"],
-  // p-Block complete notes replace the old /notes/p-block + six Group 13-18
-  // chapters, which every entrance programme used, so all three can open it.
-  "p-block-notes": ["neet", "jee-main", "jee-advanced"],
+  // Complete HTML notes that replaced chapters every entrance programme used
+  // (p-Block: old /notes/p-block + Group 13-18 chapters; Hydrogen: old
+  // /notes/hydrogen), so all three can open them. Pro holds all three.
+  "entrance-notes": ["neet", "jee-main", "jee-advanced"],
   isomerism: [
     "neet", "jee-main", "jee-advanced",
     "cbse:class-11", "isc:class-11", "icse:class-11", "state-boards:class-11",

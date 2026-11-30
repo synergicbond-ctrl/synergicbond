@@ -5,7 +5,6 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://synergicbond.vercel
 const routes = [
   "/",
   "/about",
-  "/pricing",
   "/formula-cards",
   "/name-reactions",
   "/periodic-table",

@@ -9,7 +9,7 @@ import { useT, LANGS, type Lang } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
 import type { Session } from "@supabase/supabase-js";
 import {
-  Camera, Gem, Medal, Menu, X,
+  Camera, Medal, Menu, X,
   Globe, ChevronDown, Info, Search, GitBranch, Palette,
   LayoutDashboard, LogOut, UserCircle, Table2, ListOrdered,
   BookOpen, Target, ClipboardList, Activity, Bot,
@@ -123,7 +123,6 @@ const MEGA_MENUS: MegaMenu[] = [
 
 // Plain top-level links after the mega-menus (final navbar tail).
 const NAV_LINKS: { href: string; label: string; icon: LucideIcon }[] = [
-  { href: "/pricing", label: "Pricing", icon: Gem },
   { href: "/support", label: "Support", icon: Heart },
 ];
 
@@ -146,7 +145,6 @@ const mainLinks: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/dashboard",        label: "Mission Control",  icon: LayoutDashboard },
   { href: "/performance",      label: "Progress",         icon: Activity },
   { href: "/university-chemistry", label: "University Chemistry", icon: Landmark },
-  { href: "/pricing",          label: "Pricing",          icon: Gem },
   { href: "/support",          label: "Support",          icon: Heart },
   { href: "/about",            label: "About",            icon: Info },
 ];

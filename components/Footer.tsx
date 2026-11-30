@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Camera, GitBranch, Table2, BarChart2, Palette, ListOrdered, Gem, Info, Users } from "lucide-react";
+import { Camera, GitBranch, Table2, BarChart2, Palette, ListOrdered, Info, Users } from "lucide-react";
 
 // Phase 1: only link to routes that are live and in the navbar.
 // Hidden/scaffolded routes must not appear here to avoid surface-area leaks.
@@ -10,7 +10,6 @@ const quickLinks = [
   { title: "Trends Explorer",  href: "/periodic-trends",  icon: BarChart2   },
   { title: "Colour Explorer",  href: "/salt-colors",      icon: Palette     },
   { title: "Important Orders", href: "/important-orders", icon: ListOrdered },
-  { title: "Pricing",          href: "/pricing",          icon: Gem         },
   { title: "About",            href: "/about",            icon: Info        },
 ];
 

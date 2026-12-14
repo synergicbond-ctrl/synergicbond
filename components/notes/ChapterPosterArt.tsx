@@ -100,7 +100,7 @@ function Artwork({motif}: {motif:Motif}) {
     case "lattice":art=<>{seq(4).flatMap(i=>seq(4).map(j=><g key={i+"-"+j} transform={"translate("+(135+i*95+j*23)+" "+(35+j*52)+")"}><path d="M0 0h95m-95 0 23 52m-23-52 50-32" opacity=".58"/><circle r="7" fill="#1a2025" strokeWidth="1.5"/><circle r="2" fill={gold}/></g>))}</>;break;
     case "balance":art=<><Wave amp={32} opacity={.3}/><path d="M320 23v175m-55 0h110M156 58h328M156 58l-53 91h106zM484 58l-53 91h106z" strokeWidth="2"/><circle cx="320" cy="58" r="9"/><Orbit x={156} y={150} rx={66} ry={12}/><Orbit x={484} y={150} rx={66} ry={12}/></>;break;
     case "exchange":case "equilibrium":art=<><Orbit x={205} rx={68} ry={68}/><Orbit x={435} rx={68} ry={68}/><Wave amp={28}/><path d="M264 100h111l-12-9m12 9-12 9M376 142H265l12-9m-12 9 12 9" strokeWidth="2"/></>;break;
-    case "cell":case "solution":art=<><Wave amp={25} opacity={.25}/>{[210,430].map((x,i)=><g key={x}><path d={"M"+(x-70)+" 52v134q70 32 140 0V52"} strokeWidth="2"/>{seq(12).map(j=><ellipse key={j} cx={x} cy={112+j*5} rx="67" ry="10" opacity=".36"/>)}{motif==="cell"&&<path d={"M"+x+" 18v125"} strokeWidth="3"/>}</g>)}{motif==="cell"&&<path d="M210 18Q320 -7 430 18M280 144h80" strokeWidth="2"/>}</>;break;
+    case "cell":case "solution":art=<><Wave amp={25} opacity={.25}/>{[210,430].map(x=><g key={x}><path d={"M"+(x-70)+" 52v134q70 32 140 0V52"} strokeWidth="2"/>{seq(12).map(j=><ellipse key={j} cx={x} cy={112+j*5} rx="67" ry="10" opacity=".36"/>)}{motif==="cell"&&<path d={"M"+x+" 18v125"} strokeWidth="3"/>}</g>)}{motif==="cell"&&<path d="M210 18Q320 -7 430 18M280 144h80" strokeWidth="2"/>}</>;break;
     case "gas":art=<><Wave amp={43} opacity={.35}/>{seq(21).map(i=>{const x=96+(i*137)%450,y=32+(i*71)%172;return <g key={i}><circle cx={x} cy={y} r={5+i%4} opacity=".8"/><path d={"M"+(x-16)+" "+(y+8)+"l-12 5"} opacity=".3"/></g>;})}</>;break;
     case "capsule":art=<><Wave amp={38}/>{[[-28,235],[28,405]].map(([a,x])=><g key={x} transform={"rotate("+a+" "+x+" 92)"}>{seq(16).map(i=><rect key={i} x={x-84+i*2} y={47+i*1.8} width={168-i*4} height={90-i*3.6} rx={45-i*1.8} opacity=".55"/>)}</g>)}<Nodes points={[[275,160],[320,183],[365,160],[400,198]]} edges={[[0,1],[1,2],[2,3]]}/></>;break;
     case "furnace":art=<><Wave amp={48}/><path d="M220 40h200l-23 44 42 113H201l42-113zM258 80h124" strokeWidth="2"/>{seq(13).map(i=><path key={i} d={"M"+(257+i*9)+" 181Q"+(255+i*11)+" 119 320 "+(30+i*6)+"Q"+(397-i*7)+" 132 "+(380-i*8)+" 181"} opacity=".6"/>)}</>;break;
@@ -112,7 +112,7 @@ function Artwork({motif}: {motif:Motif}) {
 }
 
 export default function ChapterPosterArt({id,title}: {id:string;title:string}) {
-  const [subtitle,tone,motif]=POSTERS[id]??["Concepts, principles & applications",ink,"wave"];
+  const [subtitle,tone,motif]:Poster=POSTERS[id]??["Concepts, principles & applications",ink,"wave"];
   const heading=title.length>48?"clamp(11px, 3.6cqw, 18px)":title.length>30?"clamp(12px, 4.3cqw, 21px)":"clamp(14px, 5.4cqw, 27px)";
   const style:CSSProperties={containerType:"inline-size",background:"radial-gradient(ellipse at 50% 55%, "+tone+" 0%, #101117 72%, #0b0d11 100%)",color:"#f6efdf"};
   return <div className="relative flex h-full w-full flex-col overflow-hidden px-[5%] pt-[5%] pb-[3%] text-center" style={style}>

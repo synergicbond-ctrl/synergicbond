@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep in sync with theme_color / background_color in app/manifest.ts -->
+    <color name="colorPrimary">#060708</color>
+    <color name="backgroundColor">#060708</color>
+    <color name="ic_launcher_background">#060708</color>
+</resources>

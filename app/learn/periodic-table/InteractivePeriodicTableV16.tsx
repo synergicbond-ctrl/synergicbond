@@ -155,10 +155,10 @@ const LANTHANOID = new Set<string>(["La", ...INNER_ROWS[0]]);
 const ACTINOID = new Set<string>(["Ac", ...INNER_ROWS[1]]);
 
 const BLOCK_COLORS: Record<Block, string> = {
-  s: "#7fb2e5",
-  p: "#e8896b",
-  d: "#7fd9b8",
-  f: "#c9a4e0",
+  s: "#184776",
+  p: "#883115",
+  d: "#237657",
+  f: "#441f5b",
 };
 
 function getBlock(symbol: string, group: number, isInner: boolean): Block {
@@ -403,9 +403,9 @@ export function InteractivePeriodicTableV16() {
           left: 50%;
           transform: translateX(-50%);
           margin: 18px 0 28px;
-          border: 1px solid rgba(95, 212, 234, 0.22);
+          border: 1px solid rgba(19,127,147,0.22);
           border-radius: 22px;
-          background: linear-gradient(145deg, rgba(18, 34, 50, 0.94), rgba(9, 23, 36, 0.98));
+          background: linear-gradient(145deg, rgba(238,243,249,0.94), rgba(242,247,252,0.98));
           box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
           overflow: hidden;
         }
@@ -416,7 +416,7 @@ export function InteractivePeriodicTableV16() {
           justify-content: space-between;
           gap: 20px;
           padding: 16px 18px;
-          border-bottom: 1px solid rgba(95, 212, 234, 0.16);
+          border-bottom: 1px solid rgba(19,127,147,0.16);
         }
 
         .pt16Toolbar > div:first-child {
@@ -425,27 +425,27 @@ export function InteractivePeriodicTableV16() {
         }
 
         .pt16Toolbar strong {
-          color: #eef3f8;
+          color: #070c11;
           font-size: 15px;
           letter-spacing: 0.01em;
         }
 
         .pt16Toolbar span,
         .pt16Hint {
-          color: #91a9bc;
+          color: #435b6e;
           font-size: 12px;
         }
 
         .pt16Scroller {
           overflow-x: auto;
           overscroll-behavior-inline: contain;
-          scrollbar-color: rgba(95, 212, 234, 0.45) transparent;
+          scrollbar-color: rgba(19,127,147,0.45) transparent;
           scrollbar-width: thin;
           padding: 18px;
         }
 
         .pt16Scroller:focus-visible {
-          outline: 2px solid #5fd4ea;
+          outline: 2px solid #137f93;
           outline-offset: -3px;
         }
 
@@ -466,7 +466,7 @@ export function InteractivePeriodicTableV16() {
           padding: 10px 4px 5px;
           border: 1.5px solid;
           border-radius: 9px;
-          background: rgba(10, 22, 34, 0.64);
+          background: rgba(243,247,251,0.64);
           cursor: pointer;
           transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
           font: inherit;
@@ -474,13 +474,13 @@ export function InteractivePeriodicTableV16() {
 
         .pt16Cell:hover {
           transform: translateY(-3px) scale(1.035);
-          background: rgba(255, 255, 255, 0.075);
+          background: rgba(0,0,0,0.075);
           box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
           z-index: 2;
         }
 
         .pt16Cell:focus-visible {
-          outline: 3px solid #ffffff;
+          outline: 3px solid #000000;
           outline-offset: 2px;
           z-index: 3;
         }
@@ -506,7 +506,7 @@ export function InteractivePeriodicTableV16() {
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
-          color: #c3d1dd;
+          color: #22303c;
           font-size: 7.5px;
           line-height: 1;
         }
@@ -515,7 +515,7 @@ export function InteractivePeriodicTableV16() {
           display: flex;
           align-items: center;
           padding-left: 10px;
-          color: #91a9bc;
+          color: #435b6e;
           font-size: 11px;
           font-weight: 800;
           letter-spacing: 0.08em;
@@ -527,7 +527,7 @@ export function InteractivePeriodicTableV16() {
           flex-wrap: wrap;
           gap: 12px 22px;
           padding: 0 18px 18px;
-          color: #c3d1dd;
+          color: #22303c;
           font-size: 12px;
         }
 
@@ -586,7 +586,7 @@ export function InteractivePeriodicTableV16() {
           display: grid;
           place-items: center;
           padding: 18px;
-          background: rgba(3, 10, 18, 0.78);
+          background: rgba(249,251,254,0.78);
           backdrop-filter: blur(8px);
           animation: pt16Fade 150ms ease-out;
         }
@@ -597,8 +597,8 @@ export function InteractivePeriodicTableV16() {
           overflow: auto;
           border: 1px solid;
           border-radius: 22px;
-          background: linear-gradient(160deg, #15283a, #0b1825 72%);
-          color: #eef3f8;
+          background: linear-gradient(160deg, #ebf1f8, #f2f7fb 72%);
+          color: #070c11;
           box-shadow: 0 35px 100px rgba(0, 0, 0, 0.58);
           animation: pt16Rise 180ms ease-out;
         }
@@ -609,7 +609,7 @@ export function InteractivePeriodicTableV16() {
           gap: 16px;
           align-items: center;
           padding: 22px;
-          border-bottom: 1px solid rgba(145, 169, 188, 0.18);
+          border-bottom: 1px solid rgba(67,91,110,0.18);
         }
 
         .pt16HeroSymbol {
@@ -620,7 +620,7 @@ export function InteractivePeriodicTableV16() {
           height: 78px;
           border: 2px solid;
           border-radius: 18px;
-          background: rgba(255, 255, 255, 0.035);
+          background: rgba(0,0,0,0.035);
         }
 
         .pt16HeroSymbol small {
@@ -638,7 +638,7 @@ export function InteractivePeriodicTableV16() {
 
         .pt16Eyebrow {
           margin-bottom: 4px;
-          color: #7fd9b8;
+          color: #237657;
           font-size: 11px;
           font-weight: 850;
           letter-spacing: 0.12em;
@@ -649,12 +649,12 @@ export function InteractivePeriodicTableV16() {
           margin: 0;
           font-size: clamp(25px, 5vw, 34px);
           line-height: 1.05;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: 'Synergic Hand', Georgia, "Times New Roman", serif;
         }
 
         .pt16DialogHeader p {
           margin: 7px 0 0;
-          color: #91a9bc;
+          color: #435b6e;
           font-size: 13px;
         }
 
@@ -662,10 +662,10 @@ export function InteractivePeriodicTableV16() {
           align-self: start;
           width: 40px;
           height: 40px;
-          border: 1px solid rgba(195, 209, 221, 0.28);
+          border: 1px solid rgba(34,48,60,0.28);
           border-radius: 50%;
-          background: rgba(255, 255, 255, 0.04);
-          color: #eef3f8;
+          background: rgba(0,0,0,0.04);
+          color: #070c11;
           cursor: pointer;
           font-size: 25px;
           line-height: 1;
@@ -673,8 +673,8 @@ export function InteractivePeriodicTableV16() {
 
         .pt16Close:hover,
         .pt16Close:focus-visible {
-          background: rgba(232, 137, 107, 0.16);
-          outline: 2px solid #e8896b;
+          background: rgba(136,49,21,0.16);
+          outline: 2px solid #883115;
           outline-offset: 2px;
         }
 
@@ -690,14 +690,14 @@ export function InteractivePeriodicTableV16() {
           gap: 6px;
           min-height: 72px;
           padding: 12px;
-          border: 1px solid rgba(145, 169, 188, 0.16);
+          border: 1px solid rgba(67,91,110,0.16);
           border-radius: 12px;
-          background: rgba(255, 255, 255, 0.025);
+          background: rgba(0,0,0,0.025);
         }
 
         .pt16Facts span,
         .pt16DetailBlock > span {
-          color: #91a9bc;
+          color: #435b6e;
           font-size: 10px;
           font-weight: 800;
           letter-spacing: 0.08em;
@@ -706,22 +706,22 @@ export function InteractivePeriodicTableV16() {
 
         .pt16Facts strong {
           align-self: end;
-          color: #eef3f8;
+          color: #070c11;
           font-size: 14px;
         }
 
         .pt16DetailBlock {
           margin: 12px 22px;
           padding: 15px 16px;
-          border: 1px solid rgba(145, 169, 188, 0.16);
+          border: 1px solid rgba(67,91,110,0.16);
           border-radius: 13px;
-          background: rgba(255, 255, 255, 0.025);
+          background: rgba(0,0,0,0.025);
         }
 
         .pt16DetailBlock strong {
           display: block;
           margin: 8px 0 6px;
-          color: #5fd4ea;
+          color: #137f93;
           font-family: "SFMono-Regular", Consolas, monospace;
           font-size: 15px;
           overflow-wrap: anywhere;
@@ -729,7 +729,7 @@ export function InteractivePeriodicTableV16() {
 
         .pt16DetailBlock p {
           margin: 6px 0 0;
-          color: #c3d1dd;
+          color: #22303c;
           font-size: 14px;
           line-height: 1.65;
         }
@@ -740,17 +740,17 @@ export function InteractivePeriodicTableV16() {
 
         .pt16DialogFooter {
           padding: 8px 22px 20px;
-          color: #91a9bc;
+          color: #435b6e;
           font-size: 12px;
           text-align: center;
         }
 
         .pt16DialogFooter kbd {
           padding: 2px 6px;
-          border: 1px solid rgba(195, 209, 221, 0.35);
+          border: 1px solid rgba(34,48,60,0.35);
           border-radius: 5px;
-          background: rgba(255, 255, 255, 0.05);
-          color: #eef3f8;
+          background: rgba(0,0,0,0.05);
+          color: #070c11;
         }
 
         @keyframes pt16Fade { from { opacity: 0; } to { opacity: 1; } }

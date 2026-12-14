@@ -72,10 +72,10 @@ const groupFamilies = [
 ];
 
 const blockCards = [
-  { block: "s-block", accent: "border-rose-400", config: "ns¹–²", groups: "Groups 1 and 2", detail: "The differentiating electron enters an s-orbital. Mostly soft, electropositive and reactive metals." },
-  { block: "p-block", accent: "border-emerald-400", config: "ns² np¹–⁶", groups: "Groups 13–18", detail: "Contains metals, metalloids, non-metals and noble gases; the clearest main-group periodic trends appear here." },
-  { block: "d-block", accent: "border-sky-400", config: "(n−1)d¹–¹⁰ ns⁰–²", groups: "Groups 3–12", detail: "Transition region with partly filled d-subshells, variable oxidation states, coloured ions and catalytic behaviour." },
-  { block: "f-block", accent: "border-violet-400", config: "(n−2)f⁰–¹⁴ (n−1)d⁰–² ns²", groups: "4f and 5f series", detail: "Inner-transition elements displayed below the main table to avoid a 32-column layout." },
+  { block: "s-block", accent: "border-rose-600", config: "ns¹–²", groups: "Groups 1 and 2", detail: "The differentiating electron enters an s-orbital. Mostly soft, electropositive and reactive metals." },
+  { block: "p-block", accent: "border-emerald-600", config: "ns² np¹–⁶", groups: "Groups 13–18", detail: "Contains metals, metalloids, non-metals and noble gases; the clearest main-group periodic trends appear here." },
+  { block: "d-block", accent: "border-sky-600", config: "(n−1)d¹–¹⁰ ns⁰–²", groups: "Groups 3–12", detail: "Transition region with partly filled d-subshells, variable oxidation states, coloured ions and catalytic behaviour." },
+  { block: "f-block", accent: "border-violet-600", config: "(n−2)f⁰–¹⁴ (n−1)d⁰–² ns²", groups: "4f and 5f series", detail: "Inner-transition elements displayed below the main table to avoid a 32-column layout." },
 ];
 
 const configExamples = [
@@ -132,31 +132,31 @@ const actinoids = ["Th 90","Pa 91","U 92","Np 93","Pu 94","Am 95","Cm 96","Bk 97
 
 function SectionTitle({ code, children }: { code: string; children: ReactNode }) {
   return (
-    <div className="mt-10 flex items-center gap-3 rounded-lg border border-cyan-400/25 bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 px-4 py-3 shadow-[0_16px_45px_rgba(8,47,73,0.28)]">
-      <span className="inline-flex min-w-10 items-center justify-center rounded-lg bg-amber-300 px-2 py-1 text-xs font-black text-[var(--foreground)]">{code}</span>
-      <h2 className="text-xl font-black tracking-tight text-white md:text-2xl">{children}</h2>
+    <div className="mt-10 flex items-center gap-3 rounded-lg border border-cyan-600/25 bg-gradient-to-r from-slate-50 via-blue-50 to-slate-100 px-4 py-3 shadow-[0_16px_45px_rgba(229,243,252,0.28)]">
+      <span className="inline-flex min-w-10 items-center justify-center rounded-lg bg-amber-700 px-2 py-1 text-xs font-black text-[var(--foreground)]">{code}</span>
+      <h2 className="text-xl font-black tracking-tight text-slate-950 md:text-2xl">{children}</h2>
     </div>
   );
 }
 
 function Note({ children, tone = "blue" }: { children: ReactNode; tone?: "blue" | "amber" | "red" | "green" }) {
   const styles = {
-    blue: "border-cyan-400/40 bg-cyan-500/8 text-cyan-50",
-    amber: "border-amber-300/40 bg-amber-400/8 text-amber-50",
-    red: "border-rose-400/40 bg-rose-500/8 text-rose-50",
-    green: "border-emerald-400/40 bg-emerald-500/8 text-emerald-50",
+    blue: "border-cyan-600/40 bg-cyan-500/8 text-cyan-950",
+    amber: "border-amber-700/40 bg-amber-600/8 text-amber-950",
+    red: "border-rose-600/40 bg-rose-500/8 text-rose-950",
+    green: "border-emerald-600/40 bg-emerald-500/8 text-emerald-950",
   }[tone];
   return <div className={`my-4 rounded-lg border px-4 py-3 text-sm leading-6 ${styles}`}>{children}</div>;
 }
 
 function DataTable<T extends Record<string, ReactNode>>({ rows, columns }: { rows: T[]; columns: TableColumn<T>[] }) {
   return (
-    <div className="my-4 overflow-x-auto rounded-lg border border-white/10 bg-[var(--surface)]/40">
+    <div className="my-4 overflow-x-auto rounded-lg border border-slate-950/10 bg-[var(--surface)]/40">
       <table className="min-w-full border-collapse text-sm">
-        <thead className="bg-blue-950/90 text-cyan-100">
-          <tr>{columns.map((column) => <th key={String(column.key)} className={`border-b border-white/10 px-3 py-2.5 font-bold ${column.align === "center" ? "text-center" : column.align === "right" ? "text-right" : "text-left"}`}>{column.label}</th>)}</tr>
+        <thead className="bg-blue-50/90 text-cyan-900">
+          <tr>{columns.map((column) => <th key={String(column.key)} className={`border-b border-slate-950/10 px-3 py-2.5 font-bold ${column.align === "center" ? "text-center" : column.align === "right" ? "text-right" : "text-left"}`}>{column.label}</th>)}</tr>
         </thead>
-        <tbody>{rows.map((row, rowIndex) => <tr key={rowIndex} className="odd:bg-white/[0.025] even:bg-blue-500/[0.03]">{columns.map((column) => <td key={String(column.key)} className={`border-b border-white/5 px-3 py-2.5 align-top text-[var(--text-faint)] ${column.align === "center" ? "text-center" : column.align === "right" ? "text-right" : "text-left"}`}>{row[column.key]}</td>)}</tr>)}</tbody>
+        <tbody>{rows.map((row, rowIndex) => <tr key={rowIndex} className="odd:bg-slate-950/[0.025] even:bg-blue-500/[0.03]">{columns.map((column) => <td key={String(column.key)} className={`border-b border-slate-950/5 px-3 py-2.5 align-top text-[var(--text-faint)] ${column.align === "center" ? "text-center" : column.align === "right" ? "text-right" : "text-left"}`}>{row[column.key]}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );
@@ -164,18 +164,18 @@ function DataTable<T extends Record<string, ReactNode>>({ rows, columns }: { row
 
 function TelluricScrew() {
   return (
-    <figure className="mx-auto my-5 max-w-xl rounded-lg border border-violet-300/20 bg-[var(--surface)]/55 p-4">
+    <figure className="mx-auto my-5 max-w-xl rounded-lg border border-violet-700/20 bg-[var(--surface)]/55 p-4">
       <svg viewBox="0 0 620 360" className="h-auto w-full" role="img" aria-labelledby="screw-title screw-desc">
         <title id="screw-title">Chancourtois telluric screw</title>
         <desc id="screw-desc">Elements are arranged as a helix around a cylinder so that chemically similar elements become vertically aligned.</desc>
-        <defs><linearGradient id="cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#172554"/><stop offset="0.5" stopColor="#334155"/><stop offset="1" stopColor="#172554"/></linearGradient></defs>
-        <ellipse cx="310" cy="55" rx="135" ry="34" fill="#312e81" stroke="#a78bfa" strokeWidth="2"/>
-        <rect x="175" y="55" width="270" height="245" fill="url(#cyl)" stroke="#a78bfa" strokeWidth="2"/>
-        <ellipse cx="310" cy="300" rx="135" ry="34" fill="#1e293b" stroke="#a78bfa" strokeWidth="2"/>
-        <path d="M180 80 C245 125 375 35 440 80 C500 120 405 165 310 165 C210 165 120 220 190 250 C260 280 375 220 440 255" fill="none" stroke="#38bdf8" strokeWidth="4"/>
-        <line x1="250" y1="78" x2="250" y2="275" stroke="#fb7185" strokeWidth="2" strokeDasharray="8 8"/>
-        {[{x:250,y:96,t:"Li"},{x:250,y:165,t:"Na"},{x:250,y:246,t:"K"},{x:350,y:125,t:"Be"},{x:385,y:218,t:"Mg"}].map((p) => <g key={p.t}><circle cx={p.x} cy={p.y} r="7" fill="#facc15"/><text x={p.x+10} y={p.y+5} fill="#f8fafc" fontSize="16" fontWeight="700">{p.t}</text></g>)}
-        <text x="310" y="345" textAnchor="middle" fill="#cbd5e1" fontSize="15">A 16-unit turn places related elements in vertical families.</text>
+        <defs><linearGradient id="cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#e2e6f7"/><stop offset="0.5" stopColor="#aab8cc"/><stop offset="1" stopColor="#e2e6f7"/></linearGradient></defs>
+        <ellipse cx="310" cy="55" rx="135" ry="34" fill="#817ed1" stroke="#210574" strokeWidth="2"/>
+        <rect x="175" y="55" width="270" height="245" fill="url(#cyl)" stroke="#210574" strokeWidth="2"/>
+        <ellipse cx="310" cy="300" rx="135" ry="34" fill="#eaeef5" stroke="#210574" strokeWidth="2"/>
+        <path d="M180 80 C245 125 375 35 440 80 C500 120 405 165 310 165 C210 165 120 220 190 250 C260 280 375 220 440 255" fill="none" stroke="#0681b7" strokeWidth="4"/>
+        <line x1="250" y1="78" x2="250" y2="275" stroke="#8e0418" strokeWidth="2" strokeDasharray="8 8"/>
+        {[{x:250,y:96,t:"Li"},{x:250,y:165,t:"Na"},{x:250,y:246,t:"K"},{x:350,y:125,t:"Be"},{x:385,y:218,t:"Mg"}].map((p) => <g key={p.t}><circle cx={p.x} cy={p.y} r="7" fill="#d7ad05"/><text x={p.x+10} y={p.y+5} fill="#030507" fontSize="16" fontWeight="700">{p.t}</text></g>)}
+        <text x="310" y="345" textAnchor="middle" fill="#1e2834" fontSize="15">A 16-unit turn places related elements in vertical families.</text>
       </svg>
     </figure>
   );
@@ -183,35 +183,35 @@ function TelluricScrew() {
 
 function MoseleyPlot() {
   return (
-    <figure className="my-5 rounded-lg border border-rose-300/20 bg-[var(--surface)]/55 p-4">
+    <figure className="my-5 rounded-lg border border-rose-700/20 bg-[var(--surface)]/55 p-4">
       <svg viewBox="0 0 620 350" className="h-auto w-full" role="img" aria-labelledby="moseley-title moseley-desc">
         <title id="moseley-title">Moseley square-root frequency plot</title>
         <desc id="moseley-desc">The square root of characteristic X-ray frequency varies linearly with atomic number.</desc>
-        <g stroke="#475569" strokeWidth="1" opacity="0.45">{[70,120,170,220,270].map((y)=><line key={y} x1="80" y1={y} x2="560" y2={y}/>)}{[150,250,350,450,550].map((x)=><line key={x} x1={x} y1="40" x2={x} y2="285"/>)}</g>
-        <line x1="80" y1="285" x2="560" y2="285" stroke="#e2e8f0" strokeWidth="2"/><line x1="80" y1="285" x2="80" y2="40" stroke="#e2e8f0" strokeWidth="2"/>
-        <line x1="115" y1="255" x2="530" y2="65" stroke="#fb7185" strokeWidth="4"/>
-        {[{x:125,y:250},{x:205,y:210},{x:285,y:175},{x:365,y:135},{x:445,y:100},{x:520,y:68}].map((p,i)=><circle key={i} cx={p.x} cy={p.y} r="6" fill="#38bdf8" stroke="#e0f2fe" strokeWidth="2"/>)}
-        <text x="320" y="330" textAnchor="middle" fill="#cbd5e1" fontSize="16">Atomic number, Z →</text>
-        <text x="28" y="170" textAnchor="middle" fill="#cbd5e1" fontSize="16" transform="rotate(-90 28 170)">√ν →</text>
+        <g stroke="#96a4b8" strokeWidth="1" opacity="0.45">{[70,120,170,220,270].map((y)=><line key={y} x1="80" y1={y} x2="560" y2={y}/>)}{[150,250,350,450,550].map((x)=><line key={x} x1={x} y1="40" x2={x} y2="285"/>)}</g>
+        <line x1="80" y1="285" x2="560" y2="285" stroke="#0f151d" strokeWidth="2"/><line x1="80" y1="285" x2="80" y2="40" stroke="#0f151d" strokeWidth="2"/>
+        <line x1="115" y1="255" x2="530" y2="65" stroke="#8e0418" strokeWidth="4"/>
+        {[{x:125,y:250},{x:205,y:210},{x:285,y:175},{x:365,y:135},{x:445,y:100},{x:520,y:68}].map((p,i)=><circle key={i} cx={p.x} cy={p.y} r="6" fill="#0681b7" stroke="#01131f" strokeWidth="2"/>)}
+        <text x="320" y="330" textAnchor="middle" fill="#1e2834" fontSize="16">Atomic number, Z →</text>
+        <text x="28" y="170" textAnchor="middle" fill="#1e2834" fontSize="16" transform="rotate(-90 28 170)">√ν →</text>
       </svg>
     </figure>
   );
 }
 
 function PeriodicTableGraphic() {
-  const blockClass: Record<ElementCell["block"], string> = { s: "border-rose-300/40 bg-rose-400/12", p: "border-emerald-300/40 bg-emerald-400/12", d: "border-sky-300/40 bg-sky-400/12", f: "border-violet-300/40 bg-violet-400/12" };
+  const blockClass: Record<ElementCell["block"], string> = { s: "border-rose-700/40 bg-rose-600/12", p: "border-emerald-700/40 bg-emerald-600/12", d: "border-sky-700/40 bg-sky-600/12", f: "border-violet-700/40 bg-violet-600/12" };
   return (
-    <div className="my-6 overflow-x-auto rounded-lg border border-white/10 bg-[var(--surface)]/55 p-4">
+    <div className="my-6 overflow-x-auto rounded-lg border border-slate-950/10 bg-[var(--surface)]/55 p-4">
       <div className="min-w-[1000px]">
         <div className="grid grid-cols-[42px_repeat(18,minmax(42px,1fr))] gap-1 text-center text-[10px] text-[var(--text-muted)]">
           <div />{Array.from({length:18},(_,i)=><div key={i} className="py-1 font-bold">{i+1}</div>)}
           {Array.from({length:7},(_,p)=>{
             const period=p+1;
-            return <React.Fragment key={period}><div className="flex items-center justify-center font-bold text-cyan-200">{period}</div>{Array.from({length:18},(_,g)=>{const element=elements.find((item)=>item.period===period&&item.group===g+1);return <div key={g} className={`min-h-14 rounded-md border p-1 ${element ? blockClass[element.block] : "border-transparent"}`}>{element && <><div className="text-[9px] text-[var(--text-muted)]">{element.z}</div><div className="text-sm font-black text-white">{element.symbol}</div></>}</div>})}</React.Fragment>;
+            return <React.Fragment key={period}><div className="flex items-center justify-center font-bold text-cyan-800">{period}</div>{Array.from({length:18},(_,g)=>{const element=elements.find((item)=>item.period===period&&item.group===g+1);return <div key={g} className={`min-h-14 rounded-md border p-1 ${element ? blockClass[element.block] : "border-transparent"}`}>{element && <><div className="text-[9px] text-[var(--text-muted)]">{element.z}</div><div className="text-sm font-black text-slate-950">{element.symbol}</div></>}</div>})}</React.Fragment>;
           })}
         </div>
         <div className="mt-5 space-y-2 pl-10">
-          {[{label:"4f",items:lanthanoids},{label:"5f",items:actinoids}].map((row)=><div key={row.label} className="grid grid-cols-[42px_repeat(14,minmax(52px,1fr))] gap-1"><div className="flex items-center justify-center text-xs font-bold text-violet-200">{row.label}</div>{row.items.map((item)=><div key={item} className="rounded-md border border-violet-300/40 bg-violet-400/12 p-1 text-center text-xs text-white">{item}</div>)}</div>)}
+          {[{label:"4f",items:lanthanoids},{label:"5f",items:actinoids}].map((row)=><div key={row.label} className="grid grid-cols-[42px_repeat(14,minmax(52px,1fr))] gap-1"><div className="flex items-center justify-center text-xs font-bold text-violet-800">{row.label}</div>{row.items.map((item)=><div key={item} className="rounded-md border border-violet-700/40 bg-violet-600/12 p-1 text-center text-xs text-slate-950">{item}</div>)}</div>)}
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-3 text-xs text-[var(--text-faint)]"><span>🌹 s-block</span><span>💠 d-block</span><span>🌿 p-block</span><span>🔮 f-block</span></div>
@@ -222,13 +222,13 @@ function PeriodicTableGraphic() {
 export default function HistoryModernLawAuthority() {
   return (
     <article className="mx-auto max-w-7xl px-4 pb-20 pt-6 text-[var(--text-faint)] md:px-6">
-      <header className="relative overflow-hidden rounded-lg border border-cyan-400/20 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.3),transparent_38%),linear-gradient(135deg,#020617,#0f172a_48%,#082f49)] px-5 py-10 shadow-[0_30px_90px_rgba(2,132,199,0.16)] md:px-9 md:py-14">
-        <div className="absolute inset-0 opacity-[0.08]" style={{backgroundImage:"linear-gradient(rgba(255,255,255,.65) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.65) 1px,transparent 1px)",backgroundSize:"30px 30px"}} />
+      <header className="relative overflow-hidden rounded-lg border border-cyan-600/20 bg-[radial-gradient(circle_at_top_right,rgba(18,75,201,0.3),transparent_38%),linear-gradient(135deg,#f7f8fe,#f0f3fa_48%,#e5f3fc)] px-5 py-10 shadow-[0_30px_90px_rgba(56,186,253,0.16)] md:px-9 md:py-14">
+        <div className="absolute inset-0 opacity-[0.08]" style={{backgroundImage:"linear-gradient(rgba(0,0,0,.65) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.65) 1px,transparent 1px)",backgroundSize:"30px 30px"}} />
         <div className="relative">
-          <p className="text-xs font-black uppercase tracking-[0.32em] text-amber-300">Classification of Elements and Periodicity</p>
-          <h1 className="mt-4 max-w-5xl text-3xl font-black tracking-tight text-white md:text-5xl">History and the Modern Periodic Table</h1>
+          <p className="text-xs font-black uppercase tracking-[0.32em] text-amber-700">Classification of Elements and Periodicity</p>
+          <h1 className="mt-4 max-w-5xl text-3xl font-black tracking-tight text-slate-950 md:text-5xl">History and the Modern Periodic Table</h1>
           <p className="mt-5 max-w-4xl text-base leading-7 text-[var(--text-faint)] md:text-lg">A rigorous journey from the earliest attempts at classification to atomic number, electronic configuration, the long-form table, block structure, group logic and modern nomenclature.</p>
-          <div className="mt-7 grid gap-3 sm:grid-cols-3"><div className="rounded-lg border border-white/10 bg-white/5 p-3"><div className="text-2xl font-black text-cyan-300">7</div><div className="text-xs text-[var(--text-muted)]">periods</div></div><div className="rounded-lg border border-white/10 bg-white/5 p-3"><div className="text-2xl font-black text-amber-300">18</div><div className="text-xs text-[var(--text-muted)]">groups</div></div><div className="rounded-lg border border-white/10 bg-white/5 p-3"><div className="text-2xl font-black text-emerald-300">118</div><div className="text-xs text-[var(--text-muted)]">recognised elements</div></div></div>
+          <div className="mt-7 grid gap-3 sm:grid-cols-3"><div className="rounded-lg border border-slate-950/10 bg-slate-950/5 p-3"><div className="text-2xl font-black text-cyan-700">7</div><div className="text-xs text-[var(--text-muted)]">periods</div></div><div className="rounded-lg border border-slate-950/10 bg-slate-950/5 p-3"><div className="text-2xl font-black text-amber-700">18</div><div className="text-xs text-[var(--text-muted)]">groups</div></div><div className="rounded-lg border border-slate-950/10 bg-slate-950/5 p-3"><div className="text-2xl font-black text-emerald-700">118</div><div className="text-xs text-[var(--text-muted)]">recognised elements</div></div></div>
         </div>
       </header>
 
@@ -237,11 +237,11 @@ export default function HistoryModernLawAuthority() {
       <DataTable rows={timeline} columns={[{key:"year",label:"Year"},{key:"scientist",label:"Scientist"},{key:"idea",label:"Central contribution"}]} />
 
       <SectionTitle code="A">Lavoisier and Prout</SectionTitle>
-      <div className="mt-4 grid gap-4 md:grid-cols-2"><div className="rounded-lg border border-sky-300/20 bg-sky-400/5 p-5"><h3 className="text-lg font-black text-sky-200">Lavoisier’s classification, 1789</h3><p className="mt-2 leading-7 text-[var(--text-faint)]">Known substances were separated into metals—lustrous, conducting and commonly forming basic oxides—and non-metals—generally dull, poorly conducting and commonly forming acidic oxides.</p><Note tone="red"><b>Limitation:</b> the division was too coarse and offered no proper position for intermediate metalloids such as silicon and arsenic.</Note></div><div className="rounded-lg border border-amber-300/20 bg-amber-400/5 p-5"><h3 className="text-lg font-black text-amber-200">Prout’s hypothesis</h3><p className="mt-2 leading-7 text-[var(--text-faint)]">Prout proposed that hydrogen was the fundamental building unit and that every atomic weight should be an exact whole-number multiple of hydrogen’s atomic weight.</p><Note tone="red">More accurate measurements, including chlorine near 35.5, showed that the proposal could not be retained in its original form.</Note></div></div>
+      <div className="mt-4 grid gap-4 md:grid-cols-2"><div className="rounded-lg border border-sky-700/20 bg-sky-600/5 p-5"><h3 className="text-lg font-black text-sky-800">Lavoisier’s classification, 1789</h3><p className="mt-2 leading-7 text-[var(--text-faint)]">Known substances were separated into metals—lustrous, conducting and commonly forming basic oxides—and non-metals—generally dull, poorly conducting and commonly forming acidic oxides.</p><Note tone="red"><b>Limitation:</b> the division was too coarse and offered no proper position for intermediate metalloids such as silicon and arsenic.</Note></div><div className="rounded-lg border border-amber-700/20 bg-amber-600/5 p-5"><h3 className="text-lg font-black text-amber-800">Prout’s hypothesis</h3><p className="mt-2 leading-7 text-[var(--text-faint)]">Prout proposed that hydrogen was the fundamental building unit and that every atomic weight should be an exact whole-number multiple of hydrogen’s atomic weight.</p><Note tone="red">More accurate measurements, including chlorine near 35.5, showed that the proposal could not be retained in its original form.</Note></div></div>
 
       <SectionTitle code="B">Döbereiner’s law of triads</SectionTitle>
       <p className="mt-4 leading-7 text-[var(--text-faint)]">When three similar elements were placed in increasing atomic-weight order, the atomic weight of the middle element was approximately the arithmetic mean of the first and third.</p>
-      <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">{triads.map((triad)=><div key={triad.title} className="rounded-lg border border-white/10 bg-white/[0.035] p-4"><h3 className="font-black text-cyan-200">{triad.title}</h3><div className="mt-3 grid grid-cols-3 gap-2 text-center"><span className="rounded-lg bg-[var(--surface)] p-2">{triad.a}</span><span className="rounded-lg bg-amber-300/15 p-2 font-bold text-amber-100">{triad.b}</span><span className="rounded-lg bg-[var(--surface)] p-2">{triad.c}</span></div><div className="mt-3 text-center text-xs text-emerald-300">{triad.calc}</div></div>)}</div>
+      <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">{triads.map((triad)=><div key={triad.title} className="rounded-lg border border-slate-950/10 bg-slate-950/[0.035] p-4"><h3 className="font-black text-cyan-800">{triad.title}</h3><div className="mt-3 grid grid-cols-3 gap-2 text-center"><span className="rounded-lg bg-[var(--surface)] p-2">{triad.a}</span><span className="rounded-lg bg-amber-700/15 p-2 font-bold text-amber-900">{triad.b}</span><span className="rounded-lg bg-[var(--surface)] p-2">{triad.c}</span></div><div className="mt-3 text-center text-xs text-emerald-700">{triad.calc}</div></div>)}</div>
       <Note tone="amber"><b>Pettenkofer’s related observation:</b> differences between atomic weights of related elements often appeared as whole-number multiples of approximately 8; for Li–Na–K, each step is 16 = 2 × 8.</Note>
       <Note tone="red"><b>Limitation:</b> only a small number of useful triads could be assembled, so the rule could not organise the full set of known elements.</Note>
 
@@ -252,11 +252,11 @@ export default function HistoryModernLawAuthority() {
 
       <SectionTitle code="D">Newlands’ law of octaves</SectionTitle>
       <p className="mt-4 leading-7 text-[var(--text-faint)]">Newlands arranged the 56 known elements in increasing atomic weight and observed that the eighth element often resembled the first, analogous to the recurrence of the first note at the eighth position in a musical scale.</p>
-      <div className="mt-4 grid gap-5 lg:grid-cols-2"><div className="rounded-lg border border-white/10 bg-[var(--surface)]/40 p-4"><h3 className="font-black text-amber-200">Musical analogy</h3><div className="mt-3 grid grid-cols-8 overflow-hidden rounded-lg border border-white/10 text-center text-sm">{["sa","re","ga","ma","pa","dha","ni","sa"].map((x,i)=><div key={i} className={`p-2 ${i===7?"bg-amber-300/15 text-amber-100":"bg-white/[0.03]"}`}>{x}<div className="text-xs text-[var(--text-muted)]">{i+1}</div></div>)}</div></div><div className="rounded-lg border border-white/10 bg-[var(--surface)]/40 p-4"><h3 className="font-black text-cyan-200">Representative arrangement</h3><div className="mt-3 grid grid-cols-7 text-center text-sm">{["Li","Be","B","C","N","O","F","Na","Mg","Al","Si","P","S","Cl","K","Ca","—","—","—","—","—"].map((x,i)=><div key={i} className="border border-white/10 p-2">{x}</div>)}</div></div></div>
+      <div className="mt-4 grid gap-5 lg:grid-cols-2"><div className="rounded-lg border border-slate-950/10 bg-[var(--surface)]/40 p-4"><h3 className="font-black text-amber-800">Musical analogy</h3><div className="mt-3 grid grid-cols-8 overflow-hidden rounded-lg border border-slate-950/10 text-center text-sm">{["sa","re","ga","ma","pa","dha","ni","sa"].map((x,i)=><div key={i} className={`p-2 ${i===7?"bg-amber-700/15 text-amber-900":"bg-slate-950/[0.03]"}`}>{x}<div className="text-xs text-[var(--text-muted)]">{i+1}</div></div>)}</div></div><div className="rounded-lg border border-slate-950/10 bg-[var(--surface)]/40 p-4"><h3 className="font-black text-cyan-800">Representative arrangement</h3><div className="mt-3 grid grid-cols-7 text-center text-sm">{["Li","Be","B","C","N","O","F","Na","Mg","Al","Si","P","S","Cl","K","Ca","—","—","—","—","—"].map((x,i)=><div key={i} className="border border-slate-950/10 p-2">{x}</div>)}</div></div></div>
       <div className="mt-5 grid gap-3 md:grid-cols-2"><Note tone="red"><b>Range:</b> the pattern worked reasonably only up to calcium; the d-block later requires an 18-element span.</Note><Note tone="red"><b>No gaps:</b> Newlands assumed the list was complete, leaving no deliberate positions for undiscovered elements.</Note><Note tone="red"><b>Forced misfits:</b> unlike elements were sometimes grouped simply to preserve the eighth-position rhythm.</Note><Note tone="red"><b>Noble gases:</b> their later discovery disrupted the original counting pattern.</Note></div>
 
       <SectionTitle code="E">Lothar Meyer’s atomic-volume curve</SectionTitle>
-      <div className="mt-4 rounded-lg border border-cyan-300/20 bg-cyan-400/5 p-5 text-center text-lg font-black text-cyan-100">Atomic volume = gram atomic mass / density &nbsp; (cm³ mol⁻¹)</div>
+      <div className="mt-4 rounded-lg border border-cyan-700/20 bg-cyan-600/5 p-5 text-center text-lg font-black text-cyan-900">Atomic volume = gram atomic mass / density &nbsp; (cm³ mol⁻¹)</div>
       <p className="mt-4 leading-7 text-[var(--text-faint)]">Meyer plotted atomic volume against atomic weight and obtained a recurring wave. Alkali metals appeared near sharp peaks, alkaline-earth metals on descending sections, transition elements and several metalloids near broad valleys, and halogens on rising sections toward the next alkali-metal maximum.</p>
       <LotharMeyerNCERTCurveV3 />
       <DataTable rows={[{position:"Sharp peaks",family:"Alkali metals",reason:"Large atomic volume and strongly electropositive character"},{position:"Descending slopes",family:"Alkaline-earth metals",reason:"Lower volume than the neighbouring alkali metal"},{position:"Broad valleys",family:"Transition elements and metalloids",reason:"More compact structures and smaller atomic volumes"},{position:"Rising slopes",family:"Halogens",reason:"Approach the next major maximum while remaining strongly electronegative"}]} columns={[{key:"position",label:"Position on wave"},{key:"family",label:"Family"},{key:"reason",label:"Interpretation"}]} />
@@ -270,24 +270,24 @@ export default function HistoryModernLawAuthority() {
       <Note tone="amber"><b>Valency clue:</b> for the principal groups, the group number tracked the highest valency toward oxygen: group I → R₂O, group II → RO, group III → R₂O₃, continuing to group VII → R₂O₇.</Note>
 
       <SectionTitle code="F1">Merits of Mendeleev’s table</SectionTitle>
-      <div className="mt-4 grid gap-4 md:grid-cols-2"><div className="rounded-lg border border-white/10 bg-white/[0.035] p-5"><h3 className="font-black text-cyan-200">Systematic study</h3><p className="mt-2 leading-7 text-[var(--text-faint)]">Elements were organised into families, making it possible to learn one representative element and infer related behaviour down its group.</p></div><div className="rounded-lg border border-white/10 bg-white/[0.035] p-5"><h3 className="font-black text-cyan-200">Accommodation of later families</h3><p className="mt-2 leading-7 text-[var(--text-faint)]">The noble gases could be inserted as a zero group without destroying the main architecture.</p></div></div>
-      <h3 className="mt-6 text-lg font-black text-amber-200">Prediction of undiscovered elements</h3>
+      <div className="mt-4 grid gap-4 md:grid-cols-2"><div className="rounded-lg border border-slate-950/10 bg-slate-950/[0.035] p-5"><h3 className="font-black text-cyan-800">Systematic study</h3><p className="mt-2 leading-7 text-[var(--text-faint)]">Elements were organised into families, making it possible to learn one representative element and infer related behaviour down its group.</p></div><div className="rounded-lg border border-slate-950/10 bg-slate-950/[0.035] p-5"><h3 className="font-black text-cyan-800">Accommodation of later families</h3><p className="mt-2 leading-7 text-[var(--text-faint)]">The noble gases could be inserted as a zero group without destroying the main architecture.</p></div></div>
+      <h3 className="mt-6 text-lg font-black text-amber-800">Prediction of undiscovered elements</h3>
       <DataTable rows={predictions} columns={[{key:"predicted",label:"Predicted name"},{key:"discovered",label:"Element discovered"},{key:"symbol",label:"Symbol",align:"center"},{key:"year",label:"Year",align:"center"}]} />
-      <h3 className="mt-6 text-lg font-black text-emerald-200">Case study: eka-silicon and germanium</h3>
+      <h3 className="mt-6 text-lg font-black text-emerald-800">Case study: eka-silicon and germanium</h3>
       <DataTable rows={ekaSilicon} columns={[{key:"property",label:"Property"},{key:"forecast",label:"Mendeleev’s forecast"},{key:"measured",label:"Measured for Ge"}]} />
-      <h3 className="mt-6 text-lg font-black text-violet-200">Correction of doubtful atomic weights</h3>
+      <h3 className="mt-6 text-lg font-black text-violet-800">Correction of doubtful atomic weights</h3>
       <Note tone="blue"><b>Relation:</b> atomic weight = valency × equivalent weight.</Note>
       <p className="leading-7 text-[var(--text-faint)]">For beryllium, equivalent weight ≈ 4.5. Assuming valency 3 gives 13.5, which did not fit a chemically sensible position. Valency 2 gives 9, correctly placing Be between Li and B. Similar table-guided corrections were applied to accepted values for Be, In, Au, Pt and U.</p>
 
       <SectionTitle code="F2">Demerits of Mendeleev’s table</SectionTitle>
-      <div className="mt-4 grid gap-4 md:grid-cols-2"><div className="rounded-lg border border-rose-300/20 bg-rose-500/5 p-4"><h3 className="font-black text-rose-200">Hydrogen</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Hydrogen resembles group 1 through its 1s¹ configuration and H⁺ formation, but also resembles group 17 through its need for one electron and H⁻ formation.</p></div><div className="rounded-lg border border-rose-300/20 bg-rose-500/5 p-4"><h3 className="font-black text-rose-200">Isotopes</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Different atomic weights would imply separate positions, even though isotopes are chemically the same element.</p></div><div className="rounded-lg border border-rose-300/20 bg-rose-500/5 p-4"><h3 className="font-black text-rose-200">Similar elements separated</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Elements such as Pt and Au could be split into different groups despite substantial chemical resemblance.</p></div><div className="rounded-lg border border-rose-300/20 bg-rose-500/5 p-4"><h3 className="font-black text-rose-200">Dissimilar elements combined</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Alkali metals and coinage metals were both placed in group I, although their chemistry differs greatly.</p></div></div>
-      <h3 className="mt-6 text-lg font-black text-amber-200">Anomalous atomic-weight pairs</h3>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{["Ar (39.9) before K (39.1)","Co (58.9) before Ni (58.7)","Te (127.6) before I (126.9)","Th (232) before Pa (231)"].map((pair)=><div key={pair} className="rounded-lg border border-amber-300/20 bg-amber-400/5 p-3 text-center font-bold text-amber-100">{pair}</div>)}</div>
+      <div className="mt-4 grid gap-4 md:grid-cols-2"><div className="rounded-lg border border-rose-700/20 bg-rose-500/5 p-4"><h3 className="font-black text-rose-800">Hydrogen</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Hydrogen resembles group 1 through its 1s¹ configuration and H⁺ formation, but also resembles group 17 through its need for one electron and H⁻ formation.</p></div><div className="rounded-lg border border-rose-700/20 bg-rose-500/5 p-4"><h3 className="font-black text-rose-800">Isotopes</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Different atomic weights would imply separate positions, even though isotopes are chemically the same element.</p></div><div className="rounded-lg border border-rose-700/20 bg-rose-500/5 p-4"><h3 className="font-black text-rose-800">Similar elements separated</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Elements such as Pt and Au could be split into different groups despite substantial chemical resemblance.</p></div><div className="rounded-lg border border-rose-700/20 bg-rose-500/5 p-4"><h3 className="font-black text-rose-800">Dissimilar elements combined</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Alkali metals and coinage metals were both placed in group I, although their chemistry differs greatly.</p></div></div>
+      <h3 className="mt-6 text-lg font-black text-amber-800">Anomalous atomic-weight pairs</h3>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{["Ar (39.9) before K (39.1)","Co (58.9) before Ni (58.7)","Te (127.6) before I (126.9)","Th (232) before Pa (231)"].map((pair)=><div key={pair} className="rounded-lg border border-amber-700/20 bg-amber-600/5 p-3 text-center font-bold text-amber-900">{pair}</div>)}</div>
       <Note tone="red"><b>Fundamental defect:</b> the table described recurrence but could not explain its electronic origin.</Note>
 
       <SectionTitle code="G">Moseley and the modern periodic law</SectionTitle>
       <p className="mt-4 leading-7 text-[var(--text-faint)]">Moseley measured characteristic X-rays from different targets and found that the square root of X-ray frequency varied linearly with a whole number increasing by one from element to element. This number is atomic number, Z, equal to nuclear charge and, for a neutral atom, electron count.</p>
-      <div className="mt-4 rounded-lg border border-rose-300/20 bg-rose-400/5 p-5 text-center text-xl font-black text-rose-100">√ν = a (Z − b)</div>
+      <div className="mt-4 rounded-lg border border-rose-700/20 bg-rose-600/5 p-5 text-center text-xl font-black text-rose-900">√ν = a (Z − b)</div>
       <MoseleyPlot />
       <Note tone="green"><b>Modern periodic law:</b> the physical and chemical properties of elements are periodic functions of their atomic numbers.</Note>
       <p className="leading-7 text-[var(--text-faint)]">Atomic number resolves the anomalous pairs automatically: Ar has Z = 18 and therefore precedes K with Z = 19 even though Ar has slightly greater atomic mass. The ordering also aligns directly with electron configuration, which controls chemistry.</p>
@@ -308,18 +308,18 @@ export default function HistoryModernLawAuthority() {
       <Note tone="blue"><b>Old to new numbering:</b> IA→1, IIA→2, IIIB→3, IVB→4, VB→5, VIB→6, VIIB→7, old VIII→8–10, IB→11, IIB→12, IIIA→13, IVA→14, VA→15, VIA→16, VIIA→17 and zero group→18.</Note>
 
       <SectionTitle code="K">Electronic classification into blocks</SectionTitle>
-      <div className="mt-5 grid gap-4 md:grid-cols-2">{blockCards.map((card)=><div key={card.block} className={`rounded-lg border-l-4 ${card.accent} border-y border-r border-white/10 bg-white/[0.035] p-5`}><div className="flex items-start justify-between gap-3"><h3 className="text-lg font-black text-white">{card.block}</h3><span className="rounded-lg bg-[var(--surface)]/70 px-2 py-1 text-xs font-bold text-cyan-200">{card.config}</span></div><div className="mt-2 text-sm font-bold text-amber-200">{card.groups}</div><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">{card.detail}</p></div>)}</div>
+      <div className="mt-5 grid gap-4 md:grid-cols-2">{blockCards.map((card)=><div key={card.block} className={`rounded-lg border-l-4 ${card.accent} border-y border-r border-slate-950/10 bg-slate-950/[0.035] p-5`}><div className="flex items-start justify-between gap-3"><h3 className="text-lg font-black text-slate-950">{card.block}</h3><span className="rounded-lg bg-[var(--surface)]/70 px-2 py-1 text-xs font-bold text-cyan-800">{card.config}</span></div><div className="mt-2 text-sm font-bold text-amber-800">{card.groups}</div><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">{card.detail}</p></div>)}</div>
       <Note tone="red"><b>Sharp distinction:</b> Zn, Cd and Hg lie in the d-block but are not transition elements in the strict sense because their atoms and common +2 ions have complete d¹⁰ subshells.</Note>
 
       <SectionTitle code="L">Predicting period, block and group from configuration</SectionTitle>
-      <div className="mt-4 grid gap-4 md:grid-cols-3"><div className="rounded-lg border border-white/10 bg-white/[0.035] p-4"><h3 className="font-black text-cyan-200">Period</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Highest principal quantum number present.</p></div><div className="rounded-lg border border-white/10 bg-white/[0.035] p-4"><h3 className="font-black text-amber-200">Block</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Subshell receiving the differentiating electron.</p></div><div className="rounded-lg border border-white/10 bg-white/[0.035] p-4"><h3 className="font-black text-emerald-200">Group</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">s: ns count; p: valence count + 10; d: ns + (n−1)d; f: group 3 convention.</p></div></div>
+      <div className="mt-4 grid gap-4 md:grid-cols-3"><div className="rounded-lg border border-slate-950/10 bg-slate-950/[0.035] p-4"><h3 className="font-black text-cyan-800">Period</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Highest principal quantum number present.</p></div><div className="rounded-lg border border-slate-950/10 bg-slate-950/[0.035] p-4"><h3 className="font-black text-amber-800">Block</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">Subshell receiving the differentiating electron.</p></div><div className="rounded-lg border border-slate-950/10 bg-slate-950/[0.035] p-4"><h3 className="font-black text-emerald-800">Group</h3><p className="mt-2 text-sm leading-6 text-[var(--text-faint)]">s: ns count; p: valence count + 10; d: ns + (n−1)d; f: group 3 convention.</p></div></div>
       <DataTable rows={configExamples} columns={[{key:"element",label:"Element and configuration"},{key:"period",label:"Period",align:"center"},{key:"block",label:"Block",align:"center"},{key:"group",label:"Group and working"}]} />
       <Note tone="amber">For p-block group calculation, count only outer-shell ns and np electrons. For d-block elements, add ns electrons to the (n−1)d count.</Note>
 
       <SectionTitle code="M">Behavioural and geochemical classifications</SectionTitle>
-      <h3 className="mt-5 text-lg font-black text-cyan-200">Bohr-type behavioural classes</h3>
+      <h3 className="mt-5 text-lg font-black text-cyan-800">Bohr-type behavioural classes</h3>
       <DataTable rows={[{class:"Inert gases",definition:"Completely filled outer shell: ns²np⁶; helium is the 1s² special case"},{class:"Representative elements",definition:"All s- and p-block elements; noble gases are included in the p-block representatives"},{class:"Transition elements",definition:"Partly filled d-subshell in the atom or a stable ion"},{class:"Inner-transition elements",definition:"Partly filled f-subshell; last three shells participate"}]} columns={[{key:"class",label:"Class"},{key:"definition",label:"Electronic basis"}]} />
-      <h3 className="mt-6 text-lg font-black text-amber-200">Goldschmidt’s geochemical classification</h3>
+      <h3 className="mt-6 text-lg font-black text-amber-800">Goldschmidt’s geochemical classification</h3>
       <DataTable rows={[{class:"Siderophiles",affinity:"Iron-loving",location:"Concentrate in metallic iron and the core; Fe, Ni, Au, Pt"},{class:"Chalcophiles",affinity:"Sulphide-loving",location:"Prefer sulphide ores; Cu, Zn, Pb, Hg"},{class:"Lithophiles",affinity:"Rock/oxygen-loving",location:"Concentrate in silicate crust and mantle; Na, K, Al, Si"},{class:"Atmophiles",affinity:"Gas-loving",location:"Remain in gaseous phases; N, O, noble gases, H"}]} columns={[{key:"class",label:"Class"},{key:"affinity",label:"Affinity"},{key:"location",label:"Where they concentrate"}]} />
 
       <SectionTitle code="N">The six p-block families</SectionTitle>
@@ -328,11 +328,11 @@ export default function HistoryModernLawAuthority() {
 
       <SectionTitle code="O">d-block and f-block architecture</SectionTitle>
       <DataTable rows={dSeries} columns={[{key:"series",label:"Series"},{key:"period",label:"Period",align:"center"},{key:"span",label:"Span"}]} />
-      <div className="mt-4 grid gap-4 md:grid-cols-2"><div className="rounded-lg border border-sky-300/20 bg-sky-400/5 p-5"><h3 className="font-black text-sky-200">Named d-block families</h3><p className="mt-3 text-sm leading-7 text-[var(--text-faint)]">Coinage metals: Cu, Ag, Au. Platinum metals: Ru, Rh, Pd, Os, Ir, Pt. Mercury is the only metal liquid at ordinary room temperature. Technetium was the first element produced artificially.</p></div><div className="rounded-lg border border-violet-300/20 bg-violet-400/5 p-5"><h3 className="font-black text-violet-200">Inner-transition series</h3><p className="mt-3 text-sm leading-7 text-[var(--text-faint)]">Lanthanoids: Ce–Lu, filling 4f. Actinoids: Th–Lr, filling 5f; all are radioactive. Lanthanoid contraction is the steady size decrease across the 4f series.</p></div></div>
+      <div className="mt-4 grid gap-4 md:grid-cols-2"><div className="rounded-lg border border-sky-700/20 bg-sky-600/5 p-5"><h3 className="font-black text-sky-800">Named d-block families</h3><p className="mt-3 text-sm leading-7 text-[var(--text-faint)]">Coinage metals: Cu, Ag, Au. Platinum metals: Ru, Rh, Pd, Os, Ir, Pt. Mercury is the only metal liquid at ordinary room temperature. Technetium was the first element produced artificially.</p></div><div className="rounded-lg border border-violet-700/20 bg-violet-600/5 p-5"><h3 className="font-black text-violet-800">Inner-transition series</h3><p className="mt-3 text-sm leading-7 text-[var(--text-faint)]">Lanthanoids: Ce–Lu, filling 4f. Actinoids: Th–Lr, filling 5f; all are radioactive. Lanthanoid contraction is the steady size decrease across the 4f series.</p></div></div>
       <Note tone="amber"><b>Boundary configurations:</b> Lu = [Xe] 4f¹⁴5d¹6s², Th = [Rn] 6d²7s² and Lr is commonly treated at the boundary of f- and d-block behaviour. Their placement is discussed through both electron configuration and overall chemistry.</Note>
 
       <SectionTitle code="P">Metals, non-metals and metalloids</SectionTitle>
-      <div className="mt-5 grid gap-4 lg:grid-cols-3"><div className="rounded-lg border border-sky-300/20 bg-sky-400/5 p-5"><h3 className="text-lg font-black text-sky-200">Metals</h3><ul className="mt-3 space-y-2 text-sm leading-6 text-[var(--text-faint)]"><li>Mostly solid; mercury is liquid.</li><li>Good thermal and electrical conductors.</li><li>Usually malleable and ductile.</li><li>Tend to lose electrons and form basic oxides.</li><li>Ga and Cs melt near ordinary body-temperature range.</li></ul></div><div className="rounded-lg border border-emerald-300/20 bg-emerald-400/5 p-5"><h3 className="text-lg font-black text-emerald-200">Non-metals</h3><ul className="mt-3 space-y-2 text-sm leading-6 text-[var(--text-faint)]"><li>Solids or gases; bromine is liquid.</li><li>Solid non-metals are generally brittle.</li><li>Often lower melting and boiling points.</li><li>Tend to gain electrons and form acidic oxides.</li><li>Boron and carbon are high-melting special cases.</li></ul></div><div className="rounded-lg border border-amber-300/20 bg-amber-400/5 p-5"><h3 className="text-lg font-black text-amber-200">Metalloids</h3><p className="mt-3 text-sm leading-6 text-[var(--text-faint)]">Borderline elements with mixed metallic and non-metallic behaviour, often semiconducting:</p><div className="mt-4 flex flex-wrap gap-2">{["B","Si","Ge","As","Sb","Te"].map((x)=><span key={x} className="rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1 text-sm font-bold text-amber-100">{x}</span>)}</div></div></div>
+      <div className="mt-5 grid gap-4 lg:grid-cols-3"><div className="rounded-lg border border-sky-700/20 bg-sky-600/5 p-5"><h3 className="text-lg font-black text-sky-800">Metals</h3><ul className="mt-3 space-y-2 text-sm leading-6 text-[var(--text-faint)]"><li>Mostly solid; mercury is liquid.</li><li>Good thermal and electrical conductors.</li><li>Usually malleable and ductile.</li><li>Tend to lose electrons and form basic oxides.</li><li>Ga and Cs melt near ordinary body-temperature range.</li></ul></div><div className="rounded-lg border border-emerald-700/20 bg-emerald-600/5 p-5"><h3 className="text-lg font-black text-emerald-800">Non-metals</h3><ul className="mt-3 space-y-2 text-sm leading-6 text-[var(--text-faint)]"><li>Solids or gases; bromine is liquid.</li><li>Solid non-metals are generally brittle.</li><li>Often lower melting and boiling points.</li><li>Tend to gain electrons and form acidic oxides.</li><li>Boron and carbon are high-melting special cases.</li></ul></div><div className="rounded-lg border border-amber-700/20 bg-amber-600/5 p-5"><h3 className="text-lg font-black text-amber-800">Metalloids</h3><p className="mt-3 text-sm leading-6 text-[var(--text-faint)]">Borderline elements with mixed metallic and non-metallic behaviour, often semiconducting:</p><div className="mt-4 flex flex-wrap gap-2">{["B","Si","Ge","As","Sb","Te"].map((x)=><span key={x} className="rounded-full border border-amber-700/20 bg-amber-700/10 px-3 py-1 text-sm font-bold text-amber-900">{x}</span>)}</div></div></div>
 
       <SectionTitle code="Q">Temporary nomenclature for elements above Z = 100</SectionTitle>
       <p className="mt-4 leading-7 text-[var(--text-faint)]">Before an official name is approved, a systematic name is assembled digit by digit from roots: 0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct and 9 enn, followed by “ium.” For Z = 105: un + nil + pent + ium → unnilpentium, symbol Unp.</p>
@@ -342,7 +342,7 @@ export default function HistoryModernLawAuthority() {
       <DataTable rows={[{scheme:"Lavoisier",basis:"Appearance",idea:"Metals versus non-metals",flaw:"No position for metalloids"},{scheme:"Prout",basis:"Atomic weight",idea:"Whole-number multiples of H",flaw:"Many values are non-integral"},{scheme:"Döbereiner",basis:"Atomic weight",idea:"Triads and arithmetic mean",flaw:"Only a few triads"},{scheme:"Chancourtois",basis:"Atomic weight",idea:"16-unit helix",flaw:"Breaks down for heavier elements"},{scheme:"Newlands",basis:"Atomic weight",idea:"Every eighth element repeats",flaw:"Fails after Ca; no gaps"},{scheme:"Lothar Meyer",basis:"Atomic weight",idea:"Atomic-volume periodic wave",flaw:"Primarily descriptive and physical"},{scheme:"Mendeleev",basis:"Atomic weight",idea:"Predictive table with gaps",flaw:"Hydrogen, isotopes and reversed pairs"},{scheme:"Modern",basis:"Atomic number",idea:"Properties periodic in Z",flaw:"Current foundational basis"}]} columns={[{key:"scheme",label:"Scheme"},{key:"basis",label:"Ordering basis"},{key:"idea",label:"Central idea"},{key:"flaw",label:"Principal limitation / status"}]} />
       <DataTable rows={[{aspect:"Ordering property",mendeleev:"Atomic weight",modern:"Atomic number"},{aspect:"Groups",mendeleev:"8 principal groups",modern:"18 IUPAC groups"},{aspect:"Rows",mendeleev:"7 series",modern:"7 periods"},{aspect:"Isotopes",mendeleev:"Problematic",modern:"Same box because Z is identical"},{aspect:"Noble gases",mendeleev:"Added later as zero group",modern:"Built into group 18"},{aspect:"d/f elements",mendeleev:"Mixed into older groups",modern:"Distinct d- and f-block architecture"}]} columns={[{key:"aspect",label:"Aspect"},{key:"mendeleev",label:"Mendeleev’s table"},{key:"modern",label:"Modern table"}]} />
       <div className="mt-6 grid gap-4 md:grid-cols-2"><Note tone="blue"><b>Numbers:</b> 7 periods, 18 groups, 118 elements; period lengths 2, 8, 8, 18, 18, 32, 32.</Note><Note tone="green"><b>Blocks:</b> s = groups 1–2, p = groups 13–18, d = groups 3–12, f = 4f and 5f series.</Note><Note tone="amber"><b>Special physical states:</b> Hg is the liquid metal and Br is the liquid non-metal at ordinary room temperature.</Note><Note tone="red"><b>Anomalous Mendeleev pairs:</b> Ar–K, Co–Ni, Te–I and Th–Pa.</Note></div>
-      <div className="mt-7 rounded-lg border border-emerald-300/20 bg-emerald-400/5 p-5 text-center font-bold leading-7 text-emerald-50">Lavoisier → Prout → Döbereiner → Chancourtois → Newlands → Lothar Meyer → Mendeleev → Moseley → modern atomic-number and electronic-configuration table.</div>
+      <div className="mt-7 rounded-lg border border-emerald-700/20 bg-emerald-600/5 p-5 text-center font-bold leading-7 text-emerald-950">Lavoisier → Prout → Döbereiner → Chancourtois → Newlands → Lothar Meyer → Mendeleev → Moseley → modern atomic-number and electronic-configuration table.</div>
     </article>
   );
 }

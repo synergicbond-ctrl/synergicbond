@@ -53,6 +53,8 @@ const nextConfig: NextConfig = {
     "/learn/jee-advanced/complete-notes/surface-chemistry": ["./content/jee-advanced-notes/surface-chemistry.html"],
     "/learn/jee-advanced/complete-notes/metallurgy": ["./content/jee-advanced-notes/metallurgy.html"],
     "/learn/jee-advanced/complete-notes/s-block": ["./content/jee-advanced-notes/s-block.html"],
+    "/learn/jee-advanced/complete-notes/p-block": ["./content/jee-advanced-notes/p-block.html"],
+    "/learn/jee-advanced/complete-notes/hydrogen": ["./content/jee-advanced-notes/hydrogen.html"],
     "/learn/jee-advanced/complete-notes/media-gallery": ["./content/jee-advanced-notes/media-gallery.html"],
     "/learn/jee-advanced/complete-notes/alcohols-phenols-ethers": ["./content/jee-advanced-notes/alcohols-phenols-ethers.html"],
     "/learn/jee-advanced/complete-notes/polymers": ["./content/jee-advanced-notes/polymers.html"],
@@ -69,6 +71,26 @@ const nextConfig: NextConfig = {
   // watching and invalidating more of its cache than necessary.
   turbopack: {
     root: __dirname,
+  },
+  // The old p-Block pages (hub + six Group 13-18 chapters) were replaced by one
+  // complete chapter. Assignment PDFs are still served by /notes/assignments.
+  async redirects() {
+    const pBlock = "/learn/jee-advanced/complete-notes/p-block";
+    const old = "p-block|boron-family|carbon-family|nitrogen-family|oxygen-family|halogen-family|noble-gases";
+    return [
+      { source: "/notes/:family(boron-family|carbon-family|nitrogen-family|oxygen-family|halogen-family)/assignments", destination: "/notes/p-block-assignments", permanent: false },
+      { source: `/notes/:family(${old})`, destination: pBlock, permanent: false },
+      { source: `/notes/:family(${old})/:rest*`, destination: pBlock, permanent: false },
+      // Old Hydrogen lessons → the complete Hydrogen notes. Figures (.svg) stay public.
+      { source: "/notes/hydrogen", destination: "/learn/jee-advanced/complete-notes/hydrogen", permanent: false },
+      { source: "/notes/hydrogen/:part(part\\d+)", destination: "/learn/jee-advanced/complete-notes/hydrogen", permanent: false },
+    ];
+  },
+  // Android app verification file (see app/api/android/assetlinks/route.ts).
+  async rewrites() {
+    return [
+      { source: "/.well-known/assetlinks.json", destination: "/api/android/assetlinks" },
+    ];
   },
   async headers() {
     return [

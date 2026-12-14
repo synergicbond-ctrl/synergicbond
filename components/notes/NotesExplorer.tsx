@@ -338,6 +338,7 @@ function ChapterCard({
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
+      aria-label={`Open ${card.title}`}
       className={cardClass}
       style={cardStyle}
     >

@@ -282,7 +282,7 @@ function ChapterCard({
 
   const posterCard = hasChapterPoster(card.key, card.syllabusId);
   const cardClass = posterCard
-    ? "group relative block w-full min-w-0 transform-gpu overflow-hidden rounded-lg border text-left transition duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none"
+    ? "group relative block w-full min-w-0 transform-gpu overflow-hidden rounded-lg border text-left transition duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
     : "group flex w-full min-w-0 transform-gpu flex-col overflow-hidden rounded-lg border border-l-[3px] p-4 text-left transition duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none sm:p-5";
 
   const cardStyle: React.CSSProperties = {
@@ -303,12 +303,12 @@ function ChapterCard({
     </span>
   );
 
-  // Poster cards: only the poster, with a small "Open" in the corner.
+  // Poster cards keep their action outside the artwork to avoid obscuring text.
   // Cards without a poster keep their drawing and title so they stay identifiable.
   const content = posterOnly ? (
     <>
       <ChapterCardVisual chapterId={card.syllabusId} cardKey={card.key} title={card.title} bare />
-      <span className="absolute bottom-2.5 right-2.5">{openLabel}</span>
+      <span className="flex items-center justify-between gap-2 px-3 py-2 text-xs" style={{ borderTop: "1px solid var(--border)", color: "var(--text-muted)" }}><span className="truncate">{card.premium ? "Premium notes" : card.mixedAccess ? "Mixed access" : card.status === "syllabus" ? "Syllabus" : "Chapter notes"}</span><span style={{ color: "var(--accent)" }}>Open <span aria-hidden="true">→</span></span></span>
     </>
   ) : (
     <>

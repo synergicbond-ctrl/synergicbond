@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ChapterPosterArt from "./ChapterPosterArt";
 import type { ReactNode } from "react";
 
 type VisualProps = {
@@ -11,16 +11,15 @@ type VisualProps = {
 };
 
 /**
- * 16:9 chapter posters in public/images/chapter-posters/<id>.webp, keyed by
- * card key (course id) or syllabus chapter id. Cards without a poster fall
- * back to the authored SVG drawing below.
+ * Responsive 16:9 chapter posters, keyed by card or syllabus chapter ID.
+ * Unrecognised chapters keep the original authored diagram fallback.
  */
 const CHAPTER_POSTERS = new Set([
   "atomic-structure", "mole-concept", "redox-reactions", "chemical-equilibrium",
   "thermodynamics", "electrochemistry", "chemical-kinetics", "solutions",
   "states-of-matter", "solid-state", "surface-chemistry", "haloalkanes-haloarenes",
-  "elimination-reactions", "goc", "isomerism", "aldehydes-ketones",
-  "alcohols-phenols-ethers", "amines", "hydrocarbons", "hydrocarbons-alkenes",
+  "elimination-reactions", "goc", "general-organic-chemistry", "isomerism", "aldehydes-ketones",
+  "alcohols-phenols-ethers", "amines", "hydrocarbons", "hydrocarbons-alkanes", "hydrocarbons-alkenes",
   "hydrocarbons-alkynes", "hydrocarbons-aromatic", "biomolecules",
   "purification-characterisation", "polymers", "chemistry-in-everyday-life",
   "periodic-table", "chemical-bonding", "general-inorganic-chemistry",
@@ -81,13 +80,9 @@ export default function ChapterCardVisual({ chapterId, title, cardKey, bare = fa
         className={bare ? "relative m-0 aspect-video overflow-hidden" : "relative -mx-4 -mt-4 mb-4 aspect-video overflow-hidden sm:-mx-5 sm:-mt-5"}
         style={{ background: C.ink, ...(bare ? {} : { borderBottom: "1px solid var(--border)" }) }}
       >
-        <Image
-          src={`/images/chapter-posters/${poster}.webp`}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition duration-300 group-hover:scale-[1.02]"
-        />
+        <div className="absolute inset-0 transition duration-300 group-hover:scale-[1.015]">
+          <ChapterPosterArt id={poster} title={title} />
+        </div>
       </figure>
     );
   }

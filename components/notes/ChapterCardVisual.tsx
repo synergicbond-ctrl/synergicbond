@@ -23,7 +23,7 @@ const CHAPTER_POSTERS = new Set([
   "hydrocarbons-alkynes", "hydrocarbons-aromatic", "biomolecules",
   "purification-characterisation", "polymers", "chemistry-in-everyday-life",
   "periodic-table", "chemical-bonding", "general-inorganic-chemistry",
-  "coordination-compounds", "p-block-elements", "d-and-f-block-elements",
+  "coordination-compounds", "p-block-elements", "d-and-f-block-elements", "d-block-elements", "hydrolysis", "organic-complete-course", "carbonyls",
   "hydrogen", "s-block-elements", "f-block-elements", "metallurgy",
   "qualitative-analysis", "environmental-chemistry",
 ]);

@@ -9,7 +9,7 @@ import {
 import { masterSyllabus } from "@/lib/masterSyllabus/all";
 import { AUTHORED_COURSES, COURSE_GROUP_CARDS, coursesForSyllabusChapter, ownCardCoursesAfter, groupLessonTotal, type AuthoredCourse } from "@/lib/notes/chapterCatalog";
 import UnlockBanner from "@/components/monetization/UnlockBanner";
-import ChapterCardVisual, { hasChapterPoster } from "@/components/notes/ChapterCardVisual";
+import { MuseumChapterPoster } from "@/components/notes/ChapterPosterArt";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Notes Explorer — uniform chapter card system.
@@ -278,47 +278,9 @@ function ChapterCard({
   selected: boolean;
   onSelect: () => void;
 }) {
-  const isAuthored = card.status !== "syllabus";
-
-  const posterCard = hasChapterPoster(card.key, card.syllabusId);
-  const cardClass = posterCard
-    ? "group relative block w-full min-w-0 transform-gpu overflow-hidden rounded-lg border text-left transition duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-    : "group flex w-full min-w-0 transform-gpu flex-col overflow-hidden rounded-lg border border-l-[3px] p-4 text-left transition duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none sm:p-5";
-
-  const cardStyle: React.CSSProperties = {
-    background: selected ? "var(--surface-2)" : "var(--surface)",
-    borderColor: "var(--border)",
-    borderLeftColor: isAuthored ? "var(--accent)" : "var(--border)",
-    ...(selected && { borderColor: "var(--border-strong)", borderLeftColor: isAuthored ? "var(--accent)" : "var(--border-strong)" }),
-  };
-
-  const posterOnly = posterCard;
-
-  const openLabel = (
-    <span
-      className="rounded-md px-2.5 py-1 text-[12px] font-bold"
-      style={{ background: "rgba(0,0,0,0.6)", color: card.href ? "var(--accent)" : "#fff", backdropFilter: "blur(2px)" }}
-    >
-      Open
-    </span>
-  );
-
-  // Poster cards keep their action outside the artwork to avoid obscuring text.
-  // Cards without a poster keep their drawing and title so they stay identifiable.
-  const content = posterOnly ? (
-    <>
-      <ChapterCardVisual chapterId={card.syllabusId} cardKey={card.key} title={card.title} bare />
-      <span className="flex items-center justify-between gap-2 px-3 py-2 text-xs" style={{ borderTop: "1px solid var(--border)", color: "var(--text-muted)" }}><span className="truncate">{card.premium ? "Premium notes" : card.mixedAccess ? "Mixed access" : card.status === "syllabus" ? "Syllabus" : "Chapter notes"}</span><span style={{ color: "var(--accent)" }}>Open <span aria-hidden="true">→</span></span></span>
-    </>
-  ) : (
-    <>
-      <ChapterCardVisual chapterId={card.syllabusId} cardKey={card.key} title={card.title} />
-      <h3 className="break-words text-[15px] font-bold leading-snug sm:text-[16px]" style={{ color: "var(--foreground)" }}>
-        {card.title}
-      </h3>
-      <div className="mt-auto flex justify-end pt-3">{openLabel}</div>
-    </>
-  );
+  const cardClass = "group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[3px] border border-white/[0.10] bg-black text-left transition-colors duration-300 hover:border-[#c9aa71]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9aa71]";
+  const cardStyle: React.CSSProperties = selected && !card.href ? { borderColor: "rgba(201,170,113,.65)" } : {};
+  const content = <MuseumChapterPoster id={card.key} syllabusId={card.syllabusId} title={card.title} />;
 
   if (card.href) {
     return (
@@ -479,7 +441,7 @@ export default function NotesExplorer({
             <h2 className="mb-3 pb-2 font-display text-base font-semibold" style={{ borderBottom: "1px solid var(--border)", color: "var(--foreground)" }}>
               {CATEGORY_LABEL[category]}
             </h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {categoryCards.map((card) => (
                 <ChapterCard
                   key={card.key}

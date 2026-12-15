@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 // Illustrative chapter covers, not quantitative teaching diagrams.
@@ -117,6 +118,67 @@ export default function ChapterPosterArt({id,title}:{id:string;title:string}) {
         <div style={{fontFamily:'Georgia, "Times New Roman", serif',fontSize:heading,fontWeight:600,lineHeight:1.08,overflowWrap:"anywhere",textWrap:"balance"}}>{title}</div>
         <div className="mt-1.5" style={{fontFamily:"system-ui, sans-serif",color:c.ink,opacity:.82,fontSize:"clamp(9px, 2.9cqw, 13px)",lineHeight:1.18,textWrap:"pretty"}}>{c.topic}</div>
       </div>
+    </div>
+  </div>;
+}
+
+/** Owner-supplied museum artwork. Only image assets are imported, not demo data. */
+const MUSEUM_ART: Record<string,string> = {
+  "periodic-table": "ic-01",
+  "chemical-bonding": "ic-02",
+  "hydrolysis": "ic-03",
+  "coordination-compounds": "ic-04",
+  "p-block-elements": "ic-05",
+  "d-and-f-block-elements": "ic-06",
+  "hydrogen": "ic-07",
+  "s-block-elements": "ic-08",
+  "f-block-elements": "ic-09",
+  "metallurgy": "ic-10",
+  "qualitative-analysis": "ic-11",
+  "environmental-chemistry": "ic-12",
+  "haloalkanes-haloarenes": "oc-01",
+  "elimination-reactions": "oc-02",
+  "general-organic-chemistry": "oc-03",
+  "isomerism": "oc-04",
+  "aldehydes-ketones": "oc-05",
+  "alcohols-phenols-ethers": "oc-06",
+  "amines": "oc-07",
+  "hydrocarbons-alkanes": "oc-08",
+  "hydrocarbons-alkenes": "oc-09",
+  "hydrocarbons-alkynes": "oc-10",
+  "hydrocarbons-aromatic": "oc-11",
+  "biomolecules": "oc-12",
+  "purification-characterisation": "oc-13",
+  "polymers": "oc-14",
+  "chemistry-in-everyday-life": "oc-15",
+  "atomic-structure": "pc-01",
+  "mole-concept": "pc-02",
+  "redox-reactions": "pc-03",
+  "chemical-equilibrium": "pc-04",
+  "thermodynamics": "pc-05",
+  "electrochemistry": "pc-06",
+  "chemical-kinetics": "pc-07",
+  "solutions": "pc-08",
+  "states-of-matter": "pc-09",
+  "solid-state": "pc-10",
+  "surface-chemistry": "pc-11",
+  "goc": "oc-03",
+  "carbonyls": "oc-05",
+  "hydrocarbons": "oc-08",
+  "d-block-elements": "ic-06",
+  "general-inorganic-chemistry": "ic-03",
+  "mole-concept-course": "pc-02"
+};
+export function MuseumChapterPoster({id,syllabusId,title}:{id:string;syllabusId:string;title:string}) {
+  const plate = MUSEUM_ART[id] ?? MUSEUM_ART[syllabusId];
+  const fallback = C[id] ?? C[syllabusId] ?? cover("", "#000000", "#f4f1ea", "#b5b4af", "#799d9b", "fallback");
+  return <div className="flex h-full w-full flex-col bg-black text-[#f4f1ea]">
+    <div className="relative aspect-video w-full overflow-hidden bg-black">
+      {plate ? <Image src={`/images/chapter-museum/${plate}.jpg`} alt="" fill unoptimized sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.035] motion-reduce:transition-none" /> :
+        <div className="absolute inset-[12%]" aria-hidden="true"><Art c={{...fallback,bg:"#000000",ink:"#f4f1ea"}} /></div>}
+    </div>
+    <div className="flex min-h-[68px] flex-1 items-center justify-center px-4 py-3 text-center sm:min-h-[76px]" style={{background:"linear-gradient(180deg,#000,#060607)"}}>
+      <span className="font-display text-[19px] font-medium leading-tight sm:text-[22px]" style={{textWrap:"balance",overflowWrap:"anywhere"}}>{title}</span>
     </div>
   </div>;
 }

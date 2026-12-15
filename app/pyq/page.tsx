@@ -10,8 +10,9 @@ import PYQTopicsTab from "@/components/pyq/PYQTopicsTab";
 import PYQTrendsTab from "@/components/pyq/PYQTrendsTab";
 import PYQPredictionsTab from "@/components/pyq/PYQPredictionsTab";
 import PYQDashboardTab from "@/components/pyq/PYQDashboardTab";
+import AdvancedHistoricalTab from "@/components/pyq/AdvancedHistoricalTab";
 
-type Tab = "search" | "chapters" | "topics" | "trends" | "predictions" | "dashboard";
+type Tab = "search" | "chapters" | "topics" | "trends" | "predictions" | "dashboard" | "advanced-history";
 
 const TABS: Array<{ key: Tab; label: string; icon: string }> = [
   { key: "search", label: "Search", icon: "🔍" },
@@ -20,6 +21,7 @@ const TABS: Array<{ key: Tab; label: string; icon: string }> = [
   { key: "trends", label: "Trends", icon: "📈" },
   { key: "predictions", label: "Predict", icon: "🎯" },
   { key: "dashboard", label: "Dashboard", icon: "📊" },
+  { key: "advanced-history", label: "JEE Advanced 2019–26", icon: "📚" },
 ];
 
 const VALID_EXAMS: PYQExam[] = ["JEE Main", "JEE Advanced", "NEET"];
@@ -33,10 +35,11 @@ export default function PYQPage() {
 }
 
 function PYQPageInner() {
-  const [tab, setTab] = useState<Tab>("search");
+
   // Arriving from a program (e.g. PYQ Center under Practice) auto-applies
   // that program's exam filter — same underlying PYQ system, one entry point.
   const searchParams = useSearchParams();
+  const [tab, setTab] = useState<Tab>(() => searchParams.get("tab") === "advanced-history" ? "advanced-history" : "search");
   const initialExam = useMemo<PYQExam | null>(() => {
     const raw = searchParams.get("exam");
     return VALID_EXAMS.find((e) => e === raw) ?? null;
@@ -77,6 +80,7 @@ function PYQPageInner() {
         {tab === "trends" && <PYQTrendsTab />}
         {tab === "predictions" && <PYQPredictionsTab />}
         {tab === "dashboard" && <PYQDashboardTab />}
+        {tab === "advanced-history" && <AdvancedHistoricalTab />}
       </div>
     </main>
   );

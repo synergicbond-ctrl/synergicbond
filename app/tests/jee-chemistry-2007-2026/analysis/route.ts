@@ -1,8 +1,9 @@
+import { intelligenceEnhancement } from "./intelligence-enhancement";
 import a from "./_content/part01";
 import b from "./_content/part02";
 
 export const dynamic = "force-static";
 export function GET() {
   const html = (a + b).replace("</body></html>", "<script>\n(function(){\n const holder=document.createElement('div');holder.className='chart';holder.innerHTML='<h3>Marks needed for OBC-NCL rank (reference estimates)</h3><div id=\"rankgraph\"></div>';\n document.getElementById('rankcards').after(holder);\n const ranks=[100,200,300,400,500,600,700,1000], xs=i=>56+i*514/7, ys=v=>232-(v-140)*184/120, cols=['#2b6b9d','#b91031','#25988d','#d97720'];\n let svg='<svg viewBox=\"0 0 610 272\" role=\"img\" aria-label=\"Aggregate marks needed for OBC-NCL ranks, reference estimates 2023–2026\">';\n for(const mark of [140,160,180,200,220,240,260])svg+='<line x1=\"55\" y1=\"'+ys(mark)+'\" x2=\"580\" y2=\"'+ys(mark)+'\" stroke=\"#dbe4ed\"/><text x=\"45\" y=\"'+(ys(mark)+4)+'\" text-anchor=\"end\" font-size=\"11\" fill=\"#596d80\">'+mark+'</text>';\n D.rankRows.forEach((row,i)=>{svg+='<polyline points=\"'+row.slice(3).map((v,k)=>xs(k)+','+ys(v)).join(' ')+'\" fill=\"none\" stroke=\"'+cols[i]+'\" stroke-width=\"2.5\"/>'; row.slice(3).forEach((v,k)=>{svg+='<circle cx=\"'+xs(k)+'\" cy=\"'+ys(v)+'\" r=\"3\" fill=\"'+cols[i]+'\"><title>'+row[0]+': '+v+' marks, rank '+ranks[k]+'</title></circle>'})});\n ranks.forEach((v,i)=>{svg+='<text x=\"'+xs(i)+'\" y=\"252\" text-anchor=\"middle\" font-size=\"10\" fill=\"#596d80\">'+v+'</text>'});svg+='</svg>'; document.getElementById('rankgraph').innerHTML='<div class=\"legend\">'+D.rankRows.map((row,i)=>'<span style=\"--color:'+cols[i]+'\">'+row[0]+'</span>').join('')+'</div>'+svg;\n})();\n</script>" + "</body></html>");
-  return new Response(html, {headers: {"Content-Type":"text/html; charset=utf-8","Cache-Control":"private, no-store"}});
+  return new Response(html.replace("</body></html>", intelligenceEnhancement + "</body></html>"), {headers: {"Content-Type":"text/html; charset=utf-8","Cache-Control":"private, no-store"}});
 }

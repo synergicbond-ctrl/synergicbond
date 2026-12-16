@@ -15,6 +15,7 @@ export default function TestsPage() {
           <p className="mt-1 text-sm text-zinc-400">40 paper-wise tests · 766 questions · 60 minutes per paper · instant score and performance analysis</p>
           <span className="mt-3 inline-block text-sm font-bold text-cyan-400">Open practice papers →</span>
         </a>
+        <a href="/tests/jee-chemistry-2007-2026/analysis" className="mb-6 inline-flex items-center rounded-lg border border-cyan-700 px-4 py-3 text-sm font-semibold text-cyan-400 hover:border-cyan-400">View 20-year chemistry analysis and Excel workbook →</a>
         <TestEngine />
       </div>
     </main>

@@ -55,6 +55,7 @@ const MEGA_MENUS: MegaMenu[] = [
           { href: "/programs/neet",         label: "NEET",         desc: "Medical entrance track",     icon: Microscope },
           { href: "/programs/jee-main",     label: "JEE Main",     desc: "NTA engineering entrance",   icon: GraduationCap },
           { href: "/programs/jee-advanced", label: "JEE Advanced", desc: "IIT entrance track",         icon: Atom },
+          { href: "/tests/jee-chemistry-2007-2026/analysis", label: "JEE Advanced Previous Year Chemistry Papers", desc: "2007–2026 · 40 papers · analysis", icon: FileText },
           { href: "/programs/olympiad",     label: "Olympiad",     desc: "NSEC · INChO · IChO",        icon: Trophy },
         ],
       },
@@ -98,6 +99,7 @@ const MEGA_MENUS: MegaMenu[] = [
         items: [
           { href: "/pyq",   label: "PYQ Center",     desc: "Previous-year intelligence", icon: Target },
           { href: "/tests", label: "Practice Tests", desc: "Chapter · topic · papers",   icon: ClipboardList },
+          { href: "/tests/jee-chemistry-2007-2026/analysis", label: "JEE Advanced Chemistry Papers", desc: "20-year trends, timed papers and Excel analysis", icon: FileText },
         ],
       },
       {
@@ -142,6 +144,7 @@ const mainLinks: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/name-reactions",   label: "Mechanisms",       icon: GitBranch },
   { href: "/pyq",              label: "PYQ Center",       icon: Target },
   { href: "/tests",            label: "Practice Tests",   icon: ClipboardList },
+  { href: "/tests/jee-chemistry-2007-2026/analysis", label: "JEE Advanced Chemistry PYQ", icon: FileText },
   { href: "/ai-lab",           label: "AI Lab",           icon: Bot },
   { href: "/dashboard",        label: "Mission Control",  icon: LayoutDashboard },
   { href: "/performance",      label: "Progress",         icon: Activity },
@@ -291,6 +294,7 @@ export default function Navbar() {
     { href: dest.learn,    label: "Learn",    icon: BookOpen },
     { href: dest.practice, label: "Practice", icon: Target },
     { href: dest.tests,    label: "Tests",    icon: ClipboardList },
+    { href: "/tests/jee-chemistry-2007-2026/analysis", label: "JEE PYQ", icon: FileText },
     { href: dest.revision, label: "Revision", icon: History },
     { href: dest.progress, label: "Progress", icon: Activity },
     { href: dest.aiTools,  label: "AI Tools", icon: Bot },

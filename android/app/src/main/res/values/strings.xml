@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">Synergic Bond</string>
+    <string name="launcherName">Synergic Bond</string>
+    <string name="hostName" translatable="false">www.synergicbond.com</string>
+    <string name="launchUrl" translatable="false">https://www.synergicbond.com/</string>
+    <string name="providerAuthority" translatable="false">com.synergicbond.app.fileprovider</string>
+    <string name="assetStatements" translatable="false">
+        [{
+            \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+            \"target\": {\"namespace\": \"web\", \"site\": \"https://www.synergicbond.com\"}
+        }]
+    </string>
+</resources>

@@ -1,0 +1,52 @@
+plugins {
+    id "com.android.application"
+}
+
+// Release signing comes from environment variables (set by the GitHub Actions
+// workflow from repository secrets). Without them only the debug build is made.
+def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+def hasReleaseKey = keystorePath != null && file(keystorePath).exists()
+
+android {
+    namespace "com.synergicbond.app"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.synergicbond.app"
+        minSdk 21
+        targetSdk 36
+        // Play requires every upload to have a higher versionCode; CI passes
+        // the workflow run number.
+        versionCode((System.getenv("ANDROID_VERSION_CODE") ?: "1").toInteger())
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (hasReleaseKey) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+}

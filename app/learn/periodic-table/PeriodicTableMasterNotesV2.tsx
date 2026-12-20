@@ -5,7 +5,7 @@ import { InteractivePeriodicTableV16 } from "./InteractivePeriodicTableV16";
 
 /* eslint-disable react/no-unescaped-entities, react/jsx-key, @typescript-eslint/no-unused-vars */
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import HistoryModernLawAuthority from "./HistoryModernLawAuthority";
 import * as katex from "katex";
 import { SectionElectronegativityV12 } from "./PeriodicTableElectronegativityV12";
@@ -37,26 +37,26 @@ import PeriodicityQuestionBank from "./PeriodicityQuestionBank";
 // Design tokens
 // -----------------------------------------------------------------------------
 const T = {
-  bg: "#0a1622",
-  bgGrid: "#0d1c2b",
-  surface: "#122232",
-  surface2: "#182b3e",
-  border: "#24405c",
-  borderSoft: "#1c3049",
-  text: "#eef3f8",
-  textDim: "#c3d1dd",
-  textFaint: "#91a9bc",
-  gold: "#e8b84b",
-  cyan: "#5fd4ea",
-  s: "#7fb2e5",
-  p: "#e8896b",
-  d: "#7fd9b8",
-  f: "#c9a4e0",
-  danger: "#e8896b",
-  ok: "#7fd9b8",
-  serif: "Georgia, 'Iowan Old Style', 'Times New Roman', serif",
+  bg: "#f3f7fb",
+  bgGrid: "#f0f5fa",
+  surface: "#eef3f9",
+  surface2: "#e9f0f7",
+  border: "#a3bfdb",
+  borderSoft: "#e5ecf5",
+  text: "#070c11",
+  textDim: "#22303c",
+  textFaint: "#435b6e",
+  gold: "#a67915",
+  cyan: "#137f93",
+  s: "#184776",
+  p: "#883115",
+  d: "#237657",
+  f: "#441f5b",
+  danger: "#883115",
+  ok: "#237657",
+  serif: "'Synergic Hand', Georgia, 'Iowan Old Style', 'Times New Roman', serif",
   mono: "'SFMono-Regular',Consolas,'Liberation Mono',monospace",
-  sans: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  sans: "'Synergic Hand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
 };
 
 const blockColor = (b: string) =>
@@ -177,7 +177,7 @@ export function MathBlock({ tex, label }: { tex: string; label?: string }) {
       className="sb-katex-block"
       aria-label={tex}
       style={{
-        background: "linear-gradient(135deg, rgba(95,212,234,0.08), rgba(232,184,75,0.04))",
+        background: "linear-gradient(135deg, rgba(19,127,147,0.08), rgba(166,121,21,0.04))",
         border: `1px solid ${T.border}`,
         borderLeft: `4px solid ${T.cyan}`,
         borderRadius: 10,
@@ -205,7 +205,7 @@ export function MathInline({ tex }: { tex: string }) {
 
 export function DefinitionBox({ term, children }: { term: string; children: React.ReactNode }) {
   return (
-    <div style={{ background: "rgba(127,217,184,0.07)", border: `1px solid ${T.d}66`, borderRadius: 12, padding: "14px 16px", margin: "12px 0" }}>
+    <div style={{ background: "rgba(35,118,87,0.07)", border: `1px solid ${T.d}66`, borderRadius: 12, padding: "14px 16px", margin: "12px 0" }}>
       <div style={{ fontFamily: T.sans, fontSize: 11, fontWeight: 900, letterSpacing: 0.7, textTransform: "uppercase", color: T.d, marginBottom: 6 }}>NCERT-aligned definition</div>
       <div style={{ fontFamily: T.serif, fontSize: 18, fontWeight: 800, color: T.text, marginBottom: 5 }}>{term}</div>
       <div style={{ fontFamily: T.sans, fontSize: 14.2, lineHeight: 1.7, color: T.text }}>{children}</div>
@@ -215,7 +215,7 @@ export function DefinitionBox({ term, children }: { term: string; children: Reac
 
 export function RelationBox({ title, relations }: { title: string; relations: React.ReactNode[] }) {
   return (
-    <div style={{ background: "rgba(232,184,75,0.06)", border: `1px solid ${T.gold}66`, borderRadius: 12, padding: "14px 16px", margin: "12px 0" }}>
+    <div style={{ background: "rgba(166,121,21,0.06)", border: `1px solid ${T.gold}66`, borderRadius: 12, padding: "14px 16px", margin: "12px 0" }}>
       <div style={{ fontFamily: T.serif, color: T.gold, fontWeight: 800, fontSize: 17, marginBottom: 9 }}>{title}</div>
       <div style={{ display: "grid", gap: 7 }}>
         {relations.map((r, i) => <div key={i} style={{ fontFamily: T.sans, color: T.text, fontSize: 14, lineHeight: 1.6, paddingLeft: 14, position: "relative" }}><span style={{ position: "absolute", left: 0, color: T.gold }}>•</span>{r}</div>)}
@@ -254,7 +254,7 @@ export function FactorStudyCard({
   return (
     <div
       style={{
-        background: "linear-gradient(145deg, rgba(255,255,255,0.028), rgba(255,255,255,0.01))",
+        background: "linear-gradient(145deg, rgba(0,0,0,0.028), rgba(0,0,0,0.01))",
         border: `1px solid ${T.border}`,
         borderLeft: `4px solid ${accent}`,
         borderRadius: 14,
@@ -303,7 +303,7 @@ export function Callout({
     <div
       style={{
         borderLeft: `3px solid ${c.color}`,
-        background: "rgba(255,255,255,0.02)",
+        background: "rgba(0,0,0,0.02)",
         borderRadius: "0 8px 8px 0",
         padding: "10px 14px",
         margin: "12px 0",
@@ -356,7 +356,7 @@ export function DataTable({
         </thead>
         <tbody>
           {rows.map((r, ri) => (
-            <tr key={ri} style={{ background: ri % 2 ? "rgba(255,255,255,0.015)" : "transparent" }}>
+            <tr key={ri} style={{ background: ri % 2 ? "rgba(0,0,0,0.015)" : "transparent" }}>
               {r.map((cell, ci) => (
                 <td
                   key={ci}
@@ -400,7 +400,7 @@ export function ElementChip({ symbol, color, z }: { symbol: string; color: strin
         fontWeight: 700,
         marginRight: 6,
         marginBottom: 6,
-        background: "rgba(255,255,255,0.02)",
+        background: "rgba(0,0,0,0.02)",
         lineHeight: 1,
       }}
     >
@@ -547,7 +547,7 @@ export function ConceptGrid({
               border: `1px solid ${T.borderSoft}`,
               borderRadius: 12,
               padding: "14px 15px",
-              background: "linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.008))",
+              background: "linear-gradient(180deg, rgba(0,0,0,0.025), rgba(0,0,0,0.008))",
               minHeight: 112,
             }}
           >
@@ -668,12 +668,12 @@ export function ChapterHero() {
         margin: "22px 28px 8px",
         border: `1px solid ${T.border}`,
         borderRadius: 22,
-        background: "linear-gradient(135deg, #10263b 0%, #0c1928 44%, #111a2d 100%)",
+        background: "linear-gradient(135deg, #eaf2f9 0%, #f1f6fb 44%, #eff2f9 100%)",
         padding: "26px 28px",
         boxShadow: "0 30px 90px rgba(0,0,0,0.28)",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, opacity: 0.24, backgroundImage: "linear-gradient(rgba(95,212,234,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(95,212,234,0.08) 1px, transparent 1px)", backgroundSize: "34px 34px" }} />
+      <div style={{ position: "absolute", inset: 0, opacity: 0.24, backgroundImage: "linear-gradient(rgba(19,127,147,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(19,127,147,0.08) 1px, transparent 1px)", backgroundSize: "34px 34px" }} />
       <div style={{ position: "absolute", width: 340, height: 340, borderRadius: "50%", background: T.cyan, filter: "blur(90px)", opacity: 0.12, right: -80, top: -170 }} />
       <div style={{ position: "absolute", width: 300, height: 300, borderRadius: "50%", background: T.gold, filter: "blur(100px)", opacity: 0.1, left: -120, bottom: -220 }} />
       <div style={{ position: "relative", display: "grid", gridTemplateColumns: "minmax(0,1.4fr) minmax(250px,0.6fr)", gap: 24, alignItems: "center" }} className="heroGrid">
@@ -689,7 +689,7 @@ export function ChapterHero() {
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 16 }}>
             {["16 student-note modules", "Replayable verified SVGs", "Worked reasoning", "Special-case revision"].map((x, i) => (
-              <span key={x} style={{ border: `1px solid ${i % 2 ? T.gold + "55" : T.cyan + "55"}`, background: "rgba(255,255,255,0.025)", borderRadius: 999, padding: "6px 10px", fontFamily: T.sans, color: T.textDim, fontSize: 11.5 }}>
+              <span key={x} style={{ border: `1px solid ${i % 2 ? T.gold + "55" : T.cyan + "55"}`, background: "rgba(0,0,0,0.025)", borderRadius: 999, padding: "6px 10px", fontFamily: T.sans, color: T.textDim, fontSize: 11.5 }}>
                 {x}
               </span>
             ))}
@@ -724,7 +724,7 @@ export function MotionFigure({
           <div style={{ color: T.text, fontFamily: T.serif, fontSize: 14.5, fontWeight: 800, marginTop: 2 }}>{title}</div>
           <div style={{ color: T.textDim, fontFamily: T.sans, fontSize: 11.5, lineHeight: 1.55, marginTop: 2 }}>{note}</div>
         </div>
-        <button type="button" onClick={() => setRun((v) => v + 1)} style={{ border: `1px solid ${T.cyan}66`, background: "rgba(95,212,234,0.08)", color: T.cyan, borderRadius: 999, padding: "6px 10px", fontSize: 11, fontWeight: 800, cursor: "pointer" }} aria-label={`Replay animation: ${title}`}>
+        <button type="button" onClick={() => setRun((v) => v + 1)} style={{ border: `1px solid ${T.cyan}66`, background: "rgba(19,127,147,0.08)", color: T.cyan, borderRadius: 999, padding: "6px 10px", fontSize: 11, fontWeight: 800, cursor: "pointer" }} aria-label={`Replay animation: ${title}`}>
           ↻ Replay animation
         </button>
       </figcaption>
@@ -836,25 +836,25 @@ export function ChapterHeroSVG() {
     <svg viewBox="0 0 390 280" role="img" aria-label="Stylised periodic table with periodic trend arrows" style={{ width: "100%", maxWidth: 390, justifySelf: "end" }}>
       <defs>
         <linearGradient id="chapterHeroBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#122f47" />
-          <stop offset="1" stopColor="#0a1422" />
+          <stop offset="0" stopColor="#e6f0f9" />
+          <stop offset="1" stopColor="#f3f7fb" />
         </linearGradient>
         <filter id="chapterHeroGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000" floodOpacity="0.35" />
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#ffffff" floodOpacity="0.35" />
         </filter>
         <marker id="chapterHeroArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8b84b" />
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#a67915" />
         </marker>
       </defs>
-      <rect x="8" y="8" width="374" height="264" rx="28" fill="url(#chapterHeroBg)" stroke="#2c4f6f" />
+      <rect x="8" y="8" width="374" height="264" rx="28" fill="url(#chapterHeroBg)" stroke="#90b3d3" />
       <g filter="url(#chapterHeroGlow)">
         {cells.map(([sym, z, r, c, color]) => {
           const x = 40 + (c - 1) * 48;
           const y = 38 + (r - 1) * 56;
           return (
             <g key={sym}>
-              <rect x={x} y={y} width="40" height="46" rx="8" fill="#101f2f" stroke={color} strokeWidth="1.4" />
-              <text x={x + 5} y={y + 11} fill="#8097aa" fontSize="7" fontFamily={T.mono}>{z}</text>
+              <rect x={x} y={y} width="40" height="46" rx="8" fill="#eff4f9" stroke={color} strokeWidth="1.4" />
+              <text x={x + 5} y={y + 11} fill="#556c7f" fontSize="7" fontFamily={T.mono}>{z}</text>
               <text x={x + 20} y={y + 30} fill={color} fontSize="16" fontWeight="800" textAnchor="middle" fontFamily={T.mono}>{sym}</text>
             </g>
           );
@@ -879,13 +879,13 @@ export function PositionDecoderSVG() {
     <svg viewBox="0 0 410 248" role="img" aria-label="Electronic configuration position decoder" style={{ width: "100%", maxWidth: 520, background: T.bgGrid, border: `1px solid ${T.borderSoft}`, borderRadius: 14 }}>
       <defs>
         <marker id="positionArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 Z" fill="#8fa8bf" />
+          <path d="M0 0 L10 5 L0 10 Z" fill="#405970" />
         </marker>
       </defs>
       <text x="205" y="24" fill={T.text} fontFamily={T.serif} fontSize="17" fontWeight="700" textAnchor="middle">Read the configuration in four moves</text>
       {boxes.map((b) => (
         <g key={b.title}>
-          <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="12" fill="#122232" stroke={b.color} />
+          <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="12" fill="#eef3f9" stroke={b.color} />
           <text x={b.x + b.w / 2} y={b.y + 25} fill={b.color} fontFamily={T.mono} fontWeight="800" fontSize="13" textAnchor="middle">{b.title}</text>
           <text x={b.x + b.w / 2} y={b.y + 47} fill={T.textDim} fontFamily={T.sans} fontSize="12" textAnchor="middle">{b.body}</text>
         </g>
@@ -919,7 +919,7 @@ export function IonizationLandscapeSVG() {
           <text x={x} y={y-9} fill={T.textDim} fontFamily={T.mono} fontSize="9.5" textAnchor="middle">{label}</text>
         </g>
       ))}
-      <line x1="345" y1="18" x2="345" y2="222" stroke="#2a4662" strokeDasharray="4 4" />
+      <line x1="345" y1="18" x2="345" y2="222" stroke="#9db9d5" strokeDasharray="4 4" />
       <text x="184" y="240" fill={T.cyan} fontFamily={T.sans} fontSize="11" textAnchor="middle">Period 2</text>
       <text x="535" y="240" fill={T.p} fontFamily={T.sans} fontSize="11" textAnchor="middle">Period 3</text>
       <text x="34" y="16" fill={T.textDim} fontFamily={T.sans} fontSize="10.5">first ionization enthalpy</text>
@@ -937,7 +937,7 @@ export function ElectronGainSVG() {
     <svg viewBox="0 0 500 230" role="img" aria-label="Why chlorine has more negative electron gain enthalpy than fluorine" style={{ width: "100%", maxWidth: 580, background: T.bgGrid, border: `1px solid ${T.borderSoft}`, borderRadius: 14 }}>
       <defs>
         <marker id="electronGainArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 Z" fill="#e8b84b" />
+          <path d="M0 0 L10 5 L0 10 Z" fill="#a67915" />
         </marker>
       </defs>
       <text x="250" y="26" fill={T.text} fontFamily={T.serif} fontSize="17" fontWeight="700" textAnchor="middle">Incoming electron: attraction versus crowding</text>
@@ -945,7 +945,7 @@ export function ElectronGainSVG() {
         <g key={a.label}>
           <circle cx={a.x} cy="122" r={a.cloud} fill={`${a.color}12`} stroke={a.color} strokeWidth="1.4" />
           <circle cx={a.x} cy="122" r="11" fill={a.color} opacity="0.8" />
-          <text x={a.x} y="127" fill="#07111f" fontFamily={T.mono} fontSize="12" fontWeight="900" textAnchor="middle">{a.label}</text>
+          <text x={a.x} y="127" fill="#f4f8fd" fontFamily={T.mono} fontSize="12" fontWeight="900" textAnchor="middle">{a.label}</text>
           <path d={`M ${a.x-72} 83 L ${a.x-a.cloud-4} 106`} stroke={T.gold} strokeWidth="2" markerEnd="url(#electronGainArrow)" />
           <text x={a.x} y="198" fill={T.textDim} fontFamily={T.sans} fontSize="11" textAnchor="middle">{a.note}</text>
         </g>
@@ -1028,15 +1028,15 @@ export function DiagonalBridgeSVG() {
     <svg viewBox="0 0 460 235" role="img" aria-label="Diagonal relationships between period two and period three" style={{ width: "100%", maxWidth: 560, background: T.bgGrid, border: `1px solid ${T.borderSoft}`, borderRadius: 14 }}>
       <defs>
         <marker id="diagArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 Z" fill="#8fa8bf" />
+          <path d="M0 0 L10 5 L0 10 Z" fill="#405970" />
         </marker>
       </defs>
       <text x="230" y="26" fill={T.text} fontFamily={T.serif} fontSize="17" fontWeight="700" textAnchor="middle">Diagonal similarity from comparable charge density</text>
       {pairs.map((p, i) => (
         <g key={p.a}>
-          <rect x="60" y={p.y-22} width="70" height="44" rx="11" fill="#122232" stroke={p.color} />
+          <rect x="60" y={p.y-22} width="70" height="44" rx="11" fill="#eef3f9" stroke={p.color} />
           <text x="95" y={p.y+6} fill={p.color} fontFamily={T.mono} fontWeight="900" fontSize="17" textAnchor="middle">{p.a}</text>
-          <rect x="330" y={p.y-22} width="70" height="44" rx="11" fill="#122232" stroke={p.color} />
+          <rect x="330" y={p.y-22} width="70" height="44" rx="11" fill="#eef3f9" stroke={p.color} />
           <text x="365" y={p.y+6} fill={p.color} fontFamily={T.mono} fontWeight="900" fontSize="17" textAnchor="middle">{p.b}</text>
           <path d={`M 132 ${p.y-9} C 205 ${p.y-45}, 255 ${p.y+45}, 328 ${p.y+9}`} fill="none" stroke={p.color} strokeWidth="2" markerEnd="url(#diagArrow)" />
         </g>
@@ -1877,21 +1877,21 @@ const dBlockRows: FamRow[] = [
 ];
 const ionColours = [
   { ion: "Sc³⁺", colour: "Colourless", swatch: "transparent" },
-  { ion: "Ti³⁺", colour: "Violet", swatch: "#8a4fbf" },
+  { ion: "Ti³⁺", colour: "Violet", swatch: "#713ba2" },
   { ion: "Ti⁴⁺", colour: "Colourless", swatch: "transparent" },
-  { ion: "V²⁺", colour: "Violet", swatch: "#7a5fd0" },
-  { ion: "V³⁺", colour: "Green", swatch: "#3f8f5a" },
-  { ion: "VO²⁺ (V IV)", colour: "Blue", swatch: "#3e6fbf" },
-  { ion: "Cr²⁺", colour: "Blue", swatch: "#3e6fbf" },
-  { ion: "Cr³⁺", colour: "Violet / green", swatch: "#7861a8" },
-  { ion: "Mn²⁺", colour: "Very pale pink", swatch: "#e6a9c4" },
-  { ion: "MnO₄²⁻", colour: "Green", swatch: "#3f8f5a" },
-  { ion: "MnO₄⁻", colour: "Purple", swatch: "#8a4fbf" },
-  { ion: "Fe²⁺", colour: "Pale green", swatch: "#a9d1a0" },
+  { ion: "V²⁺", colour: "Violet", swatch: "#442b93" },
+  { ion: "V³⁺", colour: "Green", swatch: "#70c08b" },
+  { ion: "VO²⁺ (V IV)", colour: "Blue", swatch: "#4071c1" },
+  { ion: "Cr²⁺", colour: "Blue", swatch: "#4071c1" },
+  { ion: "Cr³⁺", colour: "Violet / green", swatch: "#6e579e" },
+  { ion: "Mn²⁺", colour: "Very pale pink", swatch: "#561934" },
+  { ion: "MnO₄²⁻", colour: "Green", swatch: "#70c08b" },
+  { ion: "MnO₄⁻", colour: "Purple", swatch: "#713ba2" },
+  { ion: "Fe²⁺", colour: "Pale green", swatch: "#375f2e" },
   { ion: "Fe³⁺", colour: "Yellow / brown", swatch: "#c99b36" },
-  { ion: "Co²⁺ (aquo)", colour: "Pink", swatch: "#dc8bac" },
-  { ion: "Ni²⁺", colour: "Green", swatch: "#3f8f5a" },
-  { ion: "Cu²⁺", colour: "Blue", swatch: "#3e6fbf" },
+  { ion: "Co²⁺ (aquo)", colour: "Pink", swatch: "#742344" },
+  { ion: "Ni²⁺", colour: "Green", swatch: "#70c08b" },
+  { ion: "Cu²⁺", colour: "Blue", swatch: "#4071c1" },
   { ion: "Zn²⁺", colour: "Colourless", swatch: "transparent" },
 ];
 
@@ -4518,7 +4518,7 @@ export function TelluricScrewSVG() {
   return <V9TelluricScrewSVG />;
 }
 
-const HUD = { navy: "#0d1321", teal: "#00f0ff", gold: "#ffaa00", grid: "#16233a", dim: "#7d93b2" };
+const HUD = { navy: "#f3f6fa", teal: "#00f0ff", gold: "#ffaa00", grid: "#ebeff7", dim: "#4d6382" };
 
 export function ElectronegativityTugOfWarSVG() {
   return (
@@ -4533,7 +4533,7 @@ export function ElectronegativityTugOfWarSVG() {
       <rect x="0" y="0" width="800" height="450" fill={HUD.navy} />
       <rect x="0" y="0" width="800" height="450" fill="url(#hud-grid)" />
       <rect x="16" y="16" width="768" height="418" rx="14" fill="none" stroke={HUD.dim} strokeOpacity="0.5" strokeWidth="1" />
-      <text x="400" y="50" textAnchor="middle" className="hud-mono" fill="#eaf6ff" fontSize="18" fontWeight="700">BOND POLARITY // H–F ELECTRON-DENSITY MAP</text>
+      <text x="400" y="50" textAnchor="middle" className="hud-mono" fill="#000c15" fontSize="18" fontWeight="700">BOND POLARITY // H–F ELECTRON-DENSITY MAP</text>
 
       <g>
         <circle cx="220" cy="240" r="60" fill="none" stroke={HUD.teal} strokeWidth="1.5" strokeDasharray="3 4" opacity="0.5" />
@@ -4580,7 +4580,7 @@ export function IonizationPotentialWellSVG() {
       <rect x="0" y="0" width="800" height="450" fill={HUD.navy} />
       <rect x="0" y="0" width="800" height="450" fill="url(#hud-grid2)" />
       <rect x="16" y="16" width="768" height="418" rx="14" fill="none" stroke={HUD.dim} strokeOpacity="0.5" strokeWidth="1" />
-      <text x="400" y="46" textAnchor="middle" className="hud-mono" fill="#eaf6ff" fontSize="18" fontWeight="700">IONIZATION ENTHALPY // NUCLEAR POTENTIAL WELL</text>
+      <text x="400" y="46" textAnchor="middle" className="hud-mono" fill="#000c15" fontSize="18" fontWeight="700">IONIZATION ENTHALPY // NUCLEAR POTENTIAL WELL</text>
 
       <line x1="90" y1="70" x2="90" y2="380" stroke={HUD.dim} strokeWidth="1.5" markerEnd="url(#hud-arrow-gold)" />
       <text x="70" y="70" className="hud-mono" fill={HUD.dim} fontSize="12" transform="rotate(-90 70 70)">potential energy</text>
@@ -4590,7 +4590,7 @@ export function IonizationPotentialWellSVG() {
       <path d="M140 370 C 250 370, 260 110, 400 108 C 540 106, 550 370, 660 370" fill="none" stroke={HUD.gold} strokeWidth="2.5" />
       <circle cx="400" cy="330" r="9" fill={HUD.teal} />
       <text x="400" y="356" textAnchor="middle" className="hud-mono" fill={HUD.teal} fontSize="12">e⁻ (bound)</text>
-      <text x="400" y="392" textAnchor="middle" className="hud-mono" fill="#eaf6ff" fontSize="13" fontWeight="700">X(g)</text>
+      <text x="400" y="392" textAnchor="middle" className="hud-mono" fill="#000c15" fontSize="13" fontWeight="700">X(g)</text>
 
       <path d="M400 322 L400 108" stroke={HUD.gold} strokeWidth="3" strokeDasharray="6 5" markerEnd="url(#hud-arrow-gold)" />
       <rect x="430" y="180" width="180" height="52" rx="8" fill="rgba(255,170,0,0.08)" stroke={HUD.gold} strokeWidth="1" />
@@ -4600,8 +4600,8 @@ export function IonizationPotentialWellSVG() {
       <circle cx="400" cy="100" r="8" fill={HUD.teal} opacity="0.5" />
       <text x="400" y="72" textAnchor="middle" className="hud-mono" fill={HUD.teal} fontSize="12">e⁻ escapes: X⁺(g) + e⁻</text>
 
-      <rect x="230" y="400" width="340" height="34" rx="8" fill="rgba(255,255,255,0.03)" stroke={HUD.dim} strokeOpacity="0.5" />
-      <text x="400" y="422" textAnchor="middle" className="hud-mono" fill="#eaf6ff" fontSize="12">X(g) → X⁺(g) + e⁻(g, at rest)</text>
+      <rect x="230" y="400" width="340" height="34" rx="8" fill="rgba(0,0,0,0.03)" stroke={HUD.dim} strokeOpacity="0.5" />
+      <text x="400" y="422" textAnchor="middle" className="hud-mono" fill="#000c15" fontSize="12">X(g) → X⁺(g) + e⁻(g, at rest)</text>
     </svg>
     </MotionFigure>
   );
@@ -4619,7 +4619,7 @@ export function ElectronGainEnthalpyDropSVG() {
       <rect x="0" y="0" width="800" height="450" fill={HUD.navy} />
       <rect x="0" y="0" width="800" height="450" fill="url(#hud-grid3)" />
       <rect x="16" y="16" width="768" height="418" rx="14" fill="none" stroke={HUD.dim} strokeOpacity="0.5" strokeWidth="1" />
-      <text x="400" y="46" textAnchor="middle" className="hud-mono" fill="#eaf6ff" fontSize="18" fontWeight="700">ELECTRON GAIN ENTHALPY // INCOMING ELECTRON CAPTURE</text>
+      <text x="400" y="46" textAnchor="middle" className="hud-mono" fill="#000c15" fontSize="18" fontWeight="700">ELECTRON GAIN ENTHALPY // INCOMING ELECTRON CAPTURE</text>
 
       <line x1="90" y1="70" x2="90" y2="380" stroke={HUD.dim} strokeWidth="1.5" markerEnd="url(#hud-arrow-teal2)" />
       <text x="70" y="70" className="hud-mono" fill={HUD.dim} fontSize="12" transform="rotate(-90 70 70)">potential energy</text>
@@ -4627,7 +4627,7 @@ export function ElectronGainEnthalpyDropSVG() {
       <text x="748" y="124" className="hud-mono" fill={HUD.teal} fontSize="12">E = 0 (free e⁻, at rest)</text>
 
       <path d="M140 370 C 250 370, 260 140, 400 138 C 540 136, 550 370, 660 370" fill="none" stroke={HUD.gold} strokeWidth="2.5" />
-      <text x="400" y="392" textAnchor="middle" className="hud-mono" fill="#eaf6ff" fontSize="13" fontWeight="700">X(g)</text>
+      <text x="400" y="392" textAnchor="middle" className="hud-mono" fill="#000c15" fontSize="13" fontWeight="700">X(g)</text>
 
       <circle cx="620" cy="126" r="8" fill={HUD.teal}>
         <animateMotion dur="2.4s" repeatCount="indefinite" path="M0 0 C -60 40, -180 190, -220 210" />
@@ -4642,8 +4642,8 @@ export function ElectronGainEnthalpyDropSVG() {
       <text x="525" y="277" textAnchor="middle" className="hud-mono" fill={HUD.teal} fontSize="13" fontWeight="800">Δ_egH &lt; 0</text>
       <text x="525" y="295" textAnchor="middle" className="hud-mono" fill={HUD.teal} fontSize="11">energy released</text>
 
-      <rect x="230" y="400" width="340" height="34" rx="8" fill="rgba(255,255,255,0.03)" stroke={HUD.dim} strokeOpacity="0.5" />
-      <text x="400" y="422" textAnchor="middle" className="hud-mono" fill="#eaf6ff" fontSize="12">X(g) + e⁻(g, at rest) → X⁻(g)</text>
+      <rect x="230" y="400" width="340" height="34" rx="8" fill="rgba(0,0,0,0.03)" stroke={HUD.dim} strokeOpacity="0.5" />
+      <text x="400" y="422" textAnchor="middle" className="hud-mono" fill="#000c15" fontSize="12">X(g) + e⁻(g, at rest) → X⁻(g)</text>
     </svg>
     </MotionFigure>
   );
@@ -4662,7 +4662,7 @@ export function BornHaberNaClSVG() {
     <MotionFigure title="Born–Haber energy cycle for NaCl" status="Law-based schematic" note="Animated arrows reveal the Hess-law path step by step. Energy levels are conceptual unless numerical enthalpies are supplied beside the cycle.">
     <svg viewBox="0 0 620 320" role="img" aria-label="Original Born Haber cycle for sodium chloride" style={{ width: "100%", height: "auto", display: "block" }}>
       <defs><marker id="bh-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill={T.cyan} /></marker></defs>
-      <rect x="12" y="12" width="596" height="296" rx="18" fill="#0d1c2b" stroke={T.border} />
+      <rect x="12" y="12" width="596" height="296" rx="18" fill="#f0f5fa" stroke={T.border} />
       <line x1="72" y1="284" x2="72" y2="40" stroke={T.textFaint} strokeWidth="2" markerEnd="url(#bh-arrow)" />
       <text x="30" y="46" fill={T.textDim} fontSize="12" transform="rotate(-90 30 46)">enthalpy</text>
       {levels.slice(0, 5).map((l, i) => <g key={l.label}><line x1="120" y1={l.y} x2="438" y2={l.y} stroke={i === 4 ? T.gold : T.cyan} strokeWidth="2" /><text x="128" y={l.y - 8} fill={T.text} fontSize="13" fontWeight="750">{l.label}</text><text x="450" y={l.y + 4} fill={T.textDim} fontSize="11">{l.note}</text></g>)}
@@ -4687,7 +4687,7 @@ export function SolubilityTugOfWarSVG() {
       <defs>
         <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke={T.border} strokeWidth="0.5" opacity="0.4" /></pattern>
       </defs>
-      <rect x="12" y="12" width="616" height="296" rx="18" fill="#0d1c2b" stroke={T.border} />
+      <rect x="12" y="12" width="616" height="296" rx="18" fill="#f0f5fa" stroke={T.border} />
       <rect x="12" y="12" width="616" height="296" rx="18" fill="url(#bp-grid)" />
       <text x="320" y="42" textAnchor="middle" fill={T.text} fontFamily={T.serif} fontSize="17" fontWeight="800">Lattice Enthalpy vs Hydration Enthalpy</text>
 
@@ -4698,7 +4698,7 @@ export function SolubilityTugOfWarSVG() {
 
       <g transform="rotate(-4 320 196) translate(150 150)">
         <line x1="0" y1="0" x2="0" y2="42" stroke={T.gold} strokeWidth="2" />
-        <rect x="-70" y="42" width="140" height="46" rx="6" fill="rgba(232,184,75,0.08)" stroke={T.gold} strokeWidth="1.5" />
+        <rect x="-70" y="42" width="140" height="46" rx="6" fill="rgba(166,121,21,0.08)" stroke={T.gold} strokeWidth="1.5" />
         {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => (
           <circle key={`${r}-${c}`} cx={-52 + c * 35} cy={50 + r * 14} r="6" fill={(r + c) % 2 === 0 ? T.p : T.cyan} opacity="0.9" />
         )))}
@@ -4711,17 +4711,17 @@ export function SolubilityTugOfWarSVG() {
         {Array.from({ length: 8 }, (_, i) => {
           const a = (2 * Math.PI * i) / 8;
           const x = Math.cos(a) * 34; const y = 66 + Math.sin(a) * 34;
-          return <g key={i}><line x1={Math.cos(a) * 14} y1={66 + Math.sin(a) * 14} x2={x} y2={y} stroke={T.cyan} strokeWidth="1.5" markerEnd="url(#bh-arrow)" /><circle cx={x} cy={y} r="5" fill="#e8f7ff" /></g>;
+          return <g key={i}><line x1={Math.cos(a) * 14} y1={66 + Math.sin(a) * 14} x2={x} y2={y} stroke={T.cyan} strokeWidth="1.5" markerEnd="url(#bh-arrow)" /><circle cx={x} cy={y} r="5" fill="#000f17" /></g>;
         })}
       </g>
       <text x="490" y="330" textAnchor="middle" fill={T.cyan} fontFamily={T.sans} fontSize="13" fontWeight="900">HYDRATION ENTHALPY</text>
 
-      <rect x="40" y="230" width="230" height="34" rx="8" fill="rgba(232,184,75,0.06)" stroke={T.gold} strokeWidth="1" opacity="0.85" />
+      <rect x="40" y="230" width="230" height="34" rx="8" fill="rgba(166,121,21,0.06)" stroke={T.gold} strokeWidth="1" opacity="0.85" />
       <text x="155" y="252" textAnchor="middle" fill={T.gold} fontFamily={T.mono} fontSize="12">|U| ∝ |z₊z₋| / (r₊ + r₋)</text>
-      <rect x="370" y="230" width="230" height="34" rx="8" fill="rgba(95,212,234,0.06)" stroke={T.cyan} strokeWidth="1" opacity="0.85" />
+      <rect x="370" y="230" width="230" height="34" rx="8" fill="rgba(19,127,147,0.06)" stroke={T.cyan} strokeWidth="1" opacity="0.85" />
       <text x="485" y="252" textAnchor="middle" fill={T.cyan} fontFamily={T.mono} fontSize="12">|ΔH_hyd| ∝ z² / r</text>
 
-      <rect x="30" y="280" width="580" height="30" rx="6" fill="rgba(255,255,255,0.03)" stroke={T.borderSoft} />
+      <rect x="30" y="280" width="580" height="30" rx="6" fill="rgba(0,0,0,0.03)" stroke={T.borderSoft} />
       <text x="320" y="300" textAnchor="middle" fill={T.textDim} fontFamily={T.sans} fontSize="11.5">MgO's much larger charge product gives it far greater lattice enthalpy than NaF; Li⁺'s high charge density hydrates far more strongly than Cs⁺.</text>
     </svg>
     </MotionFigure>
@@ -4732,11 +4732,11 @@ export function FBlockContractionSVG() {
   return (
     <MotionFigure title="f-block shielding and the great contractions" status="Law-based schematic" note="4f and 5f orbitals are compact and shield poorly, so effective nuclear charge outpaces shielding and pulls the whole atom inward across each series.">
     <svg viewBox="0 0 640 300" role="img" aria-label="Concentric shielding diagram with lanthanide and actinide contraction comparison" style={{ width: "100%", height: "auto", display: "block" }}>
-      <rect x="12" y="12" width="616" height="276" rx="18" fill="#0d1c2b" stroke={T.border} />
+      <rect x="12" y="12" width="616" height="276" rx="18" fill="#f0f5fa" stroke={T.border} />
       <rect x="12" y="12" width="616" height="276" rx="18" fill="url(#bp-grid)" />
       <text x="180" y="40" textAnchor="middle" fill={T.text} fontFamily={T.serif} fontSize="15" fontWeight="800">Porous 4f / 5f Shield</text>
       <circle cx="180" cy="160" r="90" fill="none" stroke={T.gold} strokeWidth="2.5" />
-      <circle cx="180" cy="160" r="58" fill="rgba(200,215,230,0.06)" stroke={T.textFaint} strokeWidth="1.5" strokeDasharray="4 4" />
+      <circle cx="180" cy="160" r="58" fill="rgba(25,40,55,0.06)" stroke={T.textFaint} strokeWidth="1.5" strokeDasharray="4 4" />
       <circle cx="180" cy="160" r="14" fill={T.cyan} />
       {Array.from({ length: 8 }, (_, i) => {
         const a = (2 * Math.PI * i) / 8;
@@ -4744,11 +4744,11 @@ export function FBlockContractionSVG() {
       })}
       <text x="180" y="266" textAnchor="middle" fill={T.textDim} fontFamily={T.sans} fontSize="11">Zeff outpaces shielding — the whole atom is dragged inward</text>
 
-      <rect x="330" y="26" width="284" height="98" rx="10" fill="rgba(232,184,75,0.06)" stroke={T.gold} strokeWidth="1.2" />
+      <rect x="330" y="26" width="284" height="98" rx="10" fill="rgba(166,121,21,0.06)" stroke={T.gold} strokeWidth="1.2" />
       <text x="346" y="48" fill={T.gold} fontFamily={T.sans} fontSize="12.5" fontWeight="900">THE Zr ≈ Hf TWIN EFFECT</text>
       <text x="346" y="68" fill={T.textDim} fontFamily={T.sans} fontSize="11" width="250"><tspan x="346" dy="0">Hf follows all 14 lanthanides, so the</tspan><tspan x="346" dy="15">4f contraction cancels the expected</tspan><tspan x="346" dy="15">down-group size increase — Zr and Hf</tspan><tspan x="346" dy="15">end up nearly identical in size.</tspan></text>
 
-      <rect x="330" y="134" width="284" height="140" rx="10" fill="rgba(95,212,234,0.06)" stroke={T.cyan} strokeWidth="1.2" />
+      <rect x="330" y="134" width="284" height="140" rx="10" fill="rgba(19,127,147,0.06)" stroke={T.cyan} strokeWidth="1.2" />
       <text x="346" y="156" fill={T.cyan} fontFamily={T.sans} fontSize="12.5" fontWeight="900">LANTHANIDES vs ACTINIDES</text>
       <text x="346" y="178" fill={T.textDim} fontFamily={T.sans} fontSize="11"><tspan x="346" dy="0">4f electrons: deeply buried,</tspan><tspan x="346" dy="15">largely restricted to the +3 state.</tspan><tspan x="346" dy="24">5f electrons: more spatially</tspan><tspan x="346" dy="15">extended and bonding-active —</tspan><tspan x="346" dy="15">+4 to +7 states common early</tspan><tspan x="346" dy="15">in the actinide series.</tspan></text>
     </svg>
@@ -4764,12 +4764,12 @@ export function HydrationMobilitySVG() {
   return (
     <MotionFigure title="Hydration shell and aqueous mobility" status="Law-based schematic" note="The animation visualises solvent orientation and the inverse relation between hydrated size and mobility. Shell sizes are explanatory, not crystallographic measurements.">
     <svg viewBox="0 0 620 250" role="img" aria-label="Original comparison of strongly and weakly hydrated ions" style={{ width: "100%", height: "auto", display: "block" }}>
-      <rect x="12" y="12" width="596" height="226" rx="18" fill="#0d1c2b" stroke={T.border} />
+      <rect x="12" y="12" width="596" height="226" rx="18" fill="#f0f5fa" stroke={T.border} />
       {[{ cx: 178, ion: "Li⁺", shell: 78, count: 10, caption: "strong hydration · large hydrated radius" }, { cx: 445, ion: "Cs⁺", shell: 54, count: 7, caption: "weak hydration · smaller hydrated shell" }].map((g) => <g key={g.ion}>
-        <circle cx={g.cx} cy="112" r={g.shell} fill="rgba(95,212,234,0.055)" stroke={T.cyan} strokeDasharray="5 5" />
+        <circle cx={g.cx} cy="112" r={g.shell} fill="rgba(19,127,147,0.055)" stroke={T.cyan} strokeDasharray="5 5" />
         <circle cx={g.cx} cy="112" r={g.ion === "Li⁺" ? 24 : 38} fill={g.ion === "Li⁺" ? T.s : T.gold} opacity="0.92" />
-        <text x={g.cx} y="118" textAnchor="middle" fill="#07131e" fontSize="16" fontWeight="900">{g.ion}</text>
-        {waters(g.cx, 112, g.shell - 10, g.count).map((w, i) => <g key={i} className="sb-water" style={{ animationDelay: `${i * 0.08}s` }} transform={`translate(${w.x} ${w.y}) rotate(${(w.a * 180) / Math.PI + 90})`}><ellipse rx="15" ry="8" fill="#e8f7ff" opacity="0.92" /><text x="0" y="4" textAnchor="middle" fill="#123" fontSize="7" fontWeight="800">H₂O</text></g>)}
+        <text x={g.cx} y="118" textAnchor="middle" fill="#f4f9fd" fontSize="16" fontWeight="900">{g.ion}</text>
+        {waters(g.cx, 112, g.shell - 10, g.count).map((w, i) => <g key={i} className="sb-water" style={{ animationDelay: `${i * 0.08}s` }} transform={`translate(${w.x} ${w.y}) rotate(${(w.a * 180) / Math.PI + 90})`}><ellipse rx="15" ry="8" fill="#000f17" opacity="0.92" /><text x="0" y="4" textAnchor="middle" fill="#edf3f9" fontSize="7" fontWeight="800">H₂O</text></g>)}
         <text x={g.cx} y="218" textAnchor="middle" fill={T.textDim} fontSize="11.5">{g.caption}</text>
       </g>)}
       <path d="M278 112 L342 112" stroke={T.gold} strokeWidth="3" markerEnd="url(#bh-arrow)" />
@@ -5508,6 +5508,105 @@ const NAV: { key: NavKey; label: string; group: string }[] = [
   { key: "workshop", label: "Worked Example Workshop", group: "Practice" },
 ];
 
+// Sections shown in the side bar (the same set the old tab row showed).
+const SIDEBAR_NAV = NAV.filter(
+  (item) => item.key !== "compendium" && item.key !== "notebook" && item.key !== "map",
+);
+
+function PeriodicSideBar({ active, onPick }: { active: NavKey; onPick: (key: NavKey) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  // Keep the side bar in view while reading. CSS position:sticky cannot be used:
+  // the site's <body> has overflow-x:hidden, which disables sticky positioning.
+  useEffect(() => {
+    const side = ref.current;
+    if (!side) return;
+    const TOP = 12;
+    let raf = 0;
+    const place = () => {
+      raf = 0;
+      if (window.matchMedia("(max-width: 900px)").matches) { side.style.transform = ""; return; }
+      const layout = side.parentElement;
+      if (!layout) return;
+      const box = layout.getBoundingClientRect();
+      const room = box.height - side.offsetHeight;
+      const shift = Math.max(0, Math.min(room, TOP - box.top));
+      side.style.transform = shift ? `translateY(${shift}px)` : "";
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(place); };
+    place();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [active]);
+  const groups: { name: string; items: typeof NAV }[] = [];
+  SIDEBAR_NAV.forEach((item) => {
+    let g = groups.find((x) => x.name === item.group);
+    if (!g) { g = { name: item.group, items: [] }; groups.push(g); }
+    g.items.push(item);
+  });
+  return (
+    <nav ref={ref} className="ptSide" aria-label="Periodic table chapter sections">
+      <div className="ptTtl">Periodic Table</div>
+      <div className="ptSub">Classification of Elements &amp; Periodicity in Properties</div>
+      <button type="button" className="ptMenu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        Contents ▾
+      </button>
+      <div className={open ? "ptGs open" : "ptGs"}>
+        {groups.map((g) => (
+          <div key={g.name}>
+            <div className="ptPt">{g.name}</div>
+            {g.items.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className={item.key === active ? "ptItem on" : "ptItem"}
+                aria-current={item.key === active ? "page" : undefined}
+                onClick={() => {
+                  onPick(item.key);
+                  setOpen(false);
+                  const top = ref.current?.parentElement?.getBoundingClientRect().top ?? 0;
+                  window.scrollTo({ top: Math.max(0, window.scrollY + top - 8), behavior: "smooth" });
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+const PT_SIDEBAR_CSS = `
+@font-face{font-family:'Synergic Hand';src:url(/fonts/synergic-hand.woff2) format('woff2');font-weight:400;font-display:swap}
+.ptNotes{--background:#ffffff;--foreground:#14142b;--surface:#f7f6fc;--surface-2:#efedf8;--border:#d6d3e6;--text-body:#26263f;--text-muted:#4a4a63;--text-faint:#3c3c5a;--accent:#c2185b;
+  background:#fff;color:#14142b;font-family:'Synergic Hand',Georgia,serif;font-weight:700;font-synthesis:weight;-webkit-text-stroke:.3px currentColor;border-radius:14px;overflow:clip}
+.ptNotes svg,.ptNotes .katex,.ptNotes code,.ptNotes pre{-webkit-text-stroke:0}
+.ptNotes :is(h1,h2,h3,h4,h5,h6,p,li,td,th,dt,dd,figcaption,button,label,summary,blockquote,span,div,a,strong,b,em,small):not(svg *):not(.katex *):not(.font-mono):not(code *){font-family:inherit}
+.ptLayout{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start}
+.ptSide{background:#f6f5fb;border:1px solid #d6d3e6;border-radius:12px;margin:12px 0 12px 12px;padding:16px 10px 24px;will-change:transform}
+.ptTtl{font-size:23px;color:#1a237e;margin:2px 6px 4px;line-height:1.2}
+.ptSub{font-size:14px;color:#4a4a63;margin:0 6px 12px;line-height:1.3}
+.ptPt{font-size:15px;color:#c2185b;margin:16px 6px 4px;letter-spacing:.5px}
+.ptItem{display:block;width:100%;text-align:left;font:inherit;font-size:16px;color:#1a237e;background:none;border:0;border-left:3px solid transparent;border-radius:6px;padding:6px 9px;cursor:pointer;line-height:1.3}
+.ptItem:hover{background:#e8e6f5}
+.ptItem.on{background:#ece9fb;border-left-color:#c2185b;color:#c2185b}
+.ptItem:focus-visible,.ptMenu:focus-visible{outline:2px solid #c2185b;outline-offset:2px}
+.ptMenu{display:none;font:inherit;background:#1a237e;color:#fff;border:0;border-radius:6px;padding:5px 14px;margin:2px 6px;cursor:pointer}
+@media (max-width:900px){
+  .ptLayout{grid-template-columns:1fr}
+  .ptSide{margin:10px 10px 0}
+  .ptMenu{display:inline-block}
+  .ptGs{display:none}.ptGs.open{display:block}
+}
+`;
+
 const PERIODICITY_READING_LAYOUT_V15_CSS = `
 .periodicityContentShell {
   width: min(1120px, calc(100% - 64px));
@@ -5559,20 +5658,20 @@ const PERIODICITY_READING_LAYOUT_V15_CSS = `
   justify-content: space-between;
   gap: 12px;
   box-sizing: border-box;
-  border-top: 1px solid rgba(95, 212, 234, 0.22);
+  border-top: 1px solid rgba(19,127,147,0.22);
 }
 .periodicityBottomNav button {
   min-height: 46px;
   padding: 10px 15px;
   border-radius: 12px;
-  border: 1px solid #24405c;
-  background: linear-gradient(135deg, #182b3e, #122232);
-  color: #eef3f8;
-  font: 800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  border: 1px solid #a3bfdb;
+  background: linear-gradient(135deg, #e9f0f7, #eef3f9);
+  color: #070c11;
+  font: 800 13px 'Synergic Hand', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   cursor: pointer;
 }
-.periodicityBottomNav button:first-child { color: #5fd4ea; border-color: rgba(95,212,234,.5); }
-.periodicityBottomNav button:last-child { color: #e8b84b; border-color: rgba(232,184,75,.5); }
+.periodicityBottomNav button:first-child { color: #137f93; border-color: rgba(19,127,147,.5); }
+.periodicityBottomNav button:last-child { color: #a67915; border-color: rgba(166,121,21,.5); }
 
 @media (min-width: 1500px) {
   .periodicityContentShell,
@@ -5620,7 +5719,7 @@ const PERIODICITY_READING_LAYOUT_V15_CSS = `
 }
 `;
 
-export default function PeriodicTableMasterNotes() {
+export function PeriodicTableNotesBody() {
   const [active, setActive] = useState<NavKey>("history");
 
   const groups = useMemo(() => {
@@ -5651,63 +5750,10 @@ export default function PeriodicTableMasterNotes() {
   };
 
   return (
-    <CanonicalChapterPage
-      mode="interactive"
-      discipline="JEE Inorganic Chemistry"
-      chapterTitle="Classification of Elements and Periodicity in Properties"
-      chapterSlug="periodic-table"
-      description="NCERT-first, JEE Advanced periodicity notes with data-backed animated SVGs, accessible equations, verified tables, worked examples and block-wise reference data."
-      free={true}
-    >
-      <nav
-        aria-label="Periodic table chapter sections"
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 9,
-          alignItems: "center",
-          marginBottom: 24,
-        }}
-      >
-        {NAV.filter(
-          (item) =>
-            item.key !== "compendium" &&
-            item.key !== "notebook" &&
-            item.key !== "map",
-        ).map((item) => {
-          const selected = active === item.key;
-          return (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => {
-                setActive(item.key);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              style={{
-                border: `1px solid ${selected ? T.gold : T.border}`,
-                borderLeft: `4px solid ${selected ? T.gold : T.cyan}`,
-                borderRadius: 13,
-                padding: "10px 13px",
-                background: selected
-                  ? "rgba(232,184,75,.15)"
-                  : "rgba(18,34,50,.9)",
-                color: selected ? T.gold : T.textDim,
-                fontFamily: T.sans,
-                fontSize: "clamp(.82rem, 1.1vw, .96rem)",
-                fontWeight: selected ? 900 : 700,
-                lineHeight: 1.25,
-                cursor: "pointer",
-                boxShadow: selected
-                  ? "0 8px 24px rgba(232,184,75,.12)"
-                  : "none",
-              }}
-            >
-              {item.label}
-            </button>
-          );
-        })}
-      </nav>
+      <div className="ptNotes">
+      <style>{PT_SIDEBAR_CSS}</style>
+      <div className="ptLayout">
+      <PeriodicSideBar active={active} onPick={setActive} />
 
       <main
         style={{
@@ -5768,8 +5814,8 @@ export default function PeriodicTableMasterNotes() {
   position: sticky;
   top: 57px;
   z-index: 15;
-  background: rgba(10, 22, 34, 0.96);
-  border-bottom: 1px solid #24405c;
+  background: rgba(243,247,251,0.96);
+  border-bottom: 1px solid #a3bfdb;
   backdrop-filter: blur(12px);
   scrollbar-width: thin;
 }
@@ -5784,9 +5830,9 @@ export default function PeriodicTableMasterNotes() {
   content: "Swipe horizontally for the full table →";
   display: none;
   padding: 7px 10px 2px;
-  color: #8fa8bf;
+  color: #405970;
   font-size: 10.5px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: 'Synergic Hand', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 .tableScroll table { min-width: 680px; }
 .formulaBox {
@@ -5803,26 +5849,26 @@ export default function PeriodicTableMasterNotes() {
   margin: 30px auto 0;
   padding: 20px 0 2px;
   width: 100%;
-  border-top: 1px solid #24405c;
+  border-top: 1px solid #a3bfdb;
 }
 .bottomPageNav button {
   min-height: 46px;
-  border: 1px solid #24405c;
+  border: 1px solid #a3bfdb;
   border-radius: 12px;
   padding: 10px 15px;
-  background: linear-gradient(135deg, #182b3e, #122232);
-  color: #eef3f8;
-  font: 800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #e9f0f7, #eef3f9);
+  color: #070c11;
+  font: 800 13px 'Synergic Hand', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   cursor: pointer;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
 }
 .bottomPageNav button:first-child {
-  color: #5fd4ea;
-  border-color: rgba(95, 212, 234, 0.5);
+  color: #137f93;
+  border-color: rgba(19,127,147,0.5);
 }
 .bottomPageNav button:last-child {
-  color: #e8b84b;
-  border-color: rgba(232, 184, 75, 0.5);
+  color: #a67915;
+  border-color: rgba(166,121,21,0.5);
 }
 
 @media (max-width: 900px) {
@@ -5847,6 +5893,24 @@ export default function PeriodicTableMasterNotes() {
 }`}</style>
         </>
       </main>
+      </div>
+      </div>
+  );
+}
+
+
+// Site page: the chapter body inside the site's chapter shell.
+export default function PeriodicTableMasterNotes() {
+  return (
+    <CanonicalChapterPage
+      mode="interactive"
+      discipline="JEE Inorganic Chemistry"
+      chapterTitle="Classification of Elements and Periodicity in Properties"
+      chapterSlug="periodic-table"
+      description="NCERT-first, JEE Advanced periodicity notes with data-backed animated SVGs, accessible equations, verified tables, worked examples and block-wise reference data."
+      free={true}
+    >
+      <PeriodicTableNotesBody />
     </CanonicalChapterPage>
   );
 }

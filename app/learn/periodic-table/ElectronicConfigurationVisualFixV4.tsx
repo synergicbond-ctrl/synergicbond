@@ -3,19 +3,19 @@
 import React from "react";
 
 const C = {
-  bg: "#091725",
-  panel: "#142a3f",
-  panel2: "#1a334b",
-  border: "#35546f",
-  text: "#f7fbff",
-  dim: "#d6e4ef",
-  cyan: "#69ddff",
-  blue: "#8fc7ff",
-  gold: "#ffd166",
-  green: "#8ce3c6",
-  coral: "#ff9a7a",
+  bg: "#f2f7fc",
+  panel: "#e9f1f8",
+  panel2: "#e5eef6",
+  border: "#90afca",
+  text: "#000408",
+  dim: "#101e29",
+  cyan: "#007496",
+  blue: "#003870",
+  gold: "#8d6200",
+  green: "#1c7356",
+  coral: "#852000",
   mono: "'SFMono-Regular', Consolas, monospace",
-  sans: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  sans: "'Synergic Hand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
 };
 
 function BoxRow({ boxes }: { boxes: string[] }) {
@@ -32,7 +32,7 @@ function BoxRow({ boxes }: { boxes: string[] }) {
             justifyContent: "center",
             border: `1px solid ${C.coral}`,
             borderRadius: 8,
-            background: "#102237",
+            background: "#ecf2f9",
             color: C.text,
             fontSize: "1rem",
             fontWeight: 850,
@@ -78,7 +78,7 @@ export function MadelungGuideV4() {
         style={{
           margin: "0 0 7px",
           color: C.text,
-          fontFamily: "Georgia, 'Times New Roman', serif",
+          fontFamily: "'Synergic Hand', Georgia, 'Times New Roman', serif",
           fontSize: "clamp(1.3rem, 2.4vw, 1.72rem)",
         }}
       >
@@ -153,7 +153,7 @@ export function MadelungGuideV4() {
                 x={x}
                 y={y + 8}
                 textAnchor="middle"
-                fill="#ffffff"
+                fill="#000000"
                 fontFamily={C.sans}
                 fontSize="22"
                 fontWeight="900"
@@ -176,7 +176,7 @@ export function MadelungGuideV4() {
           padding: "13px 15px",
           border: `1px solid ${C.gold}`,
           borderRadius: 13,
-          background: "rgba(255,209,102,.08)",
+          background: "rgba(141,98,0,.08)",
         }}
       >
         {sequence.map((orbital, index) => (
@@ -235,7 +235,7 @@ export function ExchangeCountingGuideV4() {
 
   return (
     <section style={{ marginTop: 22 }}>
-      <h3 style={{ color: C.text, fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "1.55rem", margin: "0 0 10px" }}>
+      <h3 style={{ color: C.text, fontFamily: "'Synergic Hand', Georgia, 'Times New Roman', serif", fontSize: "1.55rem", margin: "0 0 10px" }}>
         Pairing and exchange counting
       </h3>
 
@@ -301,7 +301,7 @@ export function ExchangeCountingGuideV4() {
         style={{
           border: `1px solid ${C.gold}`,
           borderRadius: 14,
-          background: "rgba(255,209,102,.08)",
+          background: "rgba(141,98,0,.08)",
           padding: "16px",
           color: C.text,
           textAlign: "center",
@@ -356,7 +356,7 @@ export function ExchangeCountingGuideV4() {
           marginTop: 16,
           borderLeft: `4px solid ${C.coral}`,
           borderRadius: 14,
-          background: "rgba(255,154,122,.08)",
+          background: "rgba(133,32,0,.08)",
           padding: "15px 17px",
           color: C.dim,
           fontSize: "1.02rem",

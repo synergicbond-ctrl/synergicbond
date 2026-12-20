@@ -3,23 +3,23 @@
 import React from "react";
 
 const C = {
-  bg: "#0a1622",
-  grid: "#0d1c2b",
-  surface: "#122232",
-  surface2: "#182b3e",
-  border: "#24405c",
-  soft: "#1c3049",
-  text: "#eef3f8",
-  dim: "#c3d1dd",
-  faint: "#91a9bc",
-  gold: "#e8b84b",
-  cyan: "#5fd4ea",
-  blue: "#7fb2e5",
-  coral: "#e8896b",
-  green: "#7fd9b8",
-  violet: "#c9a4e0",
-  serif: "Georgia, 'Iowan Old Style', 'Times New Roman', serif",
-  sans: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  bg: "#f3f7fb",
+  grid: "#f0f5fa",
+  surface: "#eef3f9",
+  surface2: "#e9f0f7",
+  border: "#a3bfdb",
+  soft: "#e5ecf5",
+  text: "#070c11",
+  dim: "#22303c",
+  faint: "#435b6e",
+  gold: "#a67915",
+  cyan: "#137f93",
+  blue: "#184776",
+  coral: "#883115",
+  green: "#237657",
+  violet: "#441f5b",
+  serif: "'Synergic Hand', Georgia, 'Iowan Old Style', 'Times New Roman', serif",
+  sans: "'Synergic Hand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
   mono: "'SFMono-Regular', Consolas, 'Liberation Mono', monospace",
 } as const;
 
@@ -128,7 +128,7 @@ function MetricBars({ title, subtitle, data, unit, color = C.cyan, mode = "magni
         border: `1px solid ${C.soft}`,
         borderRadius: 14,
         padding: "14px 14px 12px",
-        background: "rgba(6,17,28,.56)",
+        background: "rgba(245,249,253,.56)",
       }}
     >
       <figcaption style={{ marginBottom: 11, minWidth: 0 }}>
@@ -248,7 +248,7 @@ function ReasoningSteps({ steps, accent = C.gold }: { steps: { title: string; bo
       }}
     >
       {steps.map((step, i) => (
-        <div key={step.title} style={{ minWidth: 0, border: `1px solid ${C.soft}`, borderRadius: 12, padding: 13, background: "rgba(255,255,255,.018)" }}>
+        <div key={step.title} style={{ minWidth: 0, border: `1px solid ${C.soft}`, borderRadius: 12, padding: 13, background: "rgba(0,0,0,.018)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
             <span style={{ flex: "0 0 auto", width: 24, height: 24, borderRadius: 8, display: "grid", placeItems: "center", color: accent, border: `1px solid ${accent}77`, font: `800 11px ${C.mono}` }}>{i + 1}</span>
             <strong style={{ color: C.text, font: `750 13.5px/1.3 ${C.sans}`, overflowWrap: "anywhere" }}>{step.title}</strong>
@@ -275,7 +275,7 @@ function CompactTable({ columns, rows, accent = C.green }: { columns: string[]; 
         </thead>
         <tbody>
           {rows.map((row, ri) => (
-            <tr key={ri} style={{ background: ri % 2 ? "rgba(255,255,255,.018)" : "transparent" }}>
+            <tr key={ri} style={{ background: ri % 2 ? "rgba(0,0,0,.018)" : "transparent" }}>
               {row.map((cell, ci) => (
                 <td key={ci} style={{ padding: "9px 11px", color: ci === 0 ? C.text : C.dim, borderBottom: `1px solid ${C.soft}`, fontSize: 12.5, lineHeight: 1.45, verticalAlign: "top", whiteSpace: "normal", overflowWrap: "anywhere" }}>
                   {cell}
@@ -311,12 +311,12 @@ export function V9TelluricScrewSVG() {
       <title id="screw-v9-title">Chancourtois telluric screw</title>
       <desc id="screw-v9-desc">Elements placed by increasing atomic weight on a helix around a cylinder, showing recurrence of related elements along vertical directions.</desc>
       <defs>
-        <linearGradient id="screw-v9-body" x1="0" x2="1"><stop offset="0" stopColor="#10263b"/><stop offset=".5" stopColor="#1b3a52"/><stop offset="1" stopColor="#10263b"/></linearGradient>
+        <linearGradient id="screw-v9-body" x1="0" x2="1"><stop offset="0" stopColor="#eaf2f9"/><stop offset=".5" stopColor="#e2edf6"/><stop offset="1" stopColor="#eaf2f9"/></linearGradient>
         <filter id="screw-v9-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
       <rect width="800" height="500" rx="24" fill={C.grid} stroke={C.border}/>
       <text x="400" y="36" textAnchor="middle" fill={C.text} fontFamily={C.serif} fontWeight="700" fontSize="24">Chancourtois’ telluric screw</text>
-      <ellipse cx="400" cy="82" rx="212" ry="46" fill="#1b3a52" stroke={C.cyan} strokeWidth="1.6" opacity=".88"/>
+      <ellipse cx="400" cy="82" rx="212" ry="46" fill="#e2edf6" stroke={C.cyan} strokeWidth="1.6" opacity=".88"/>
       <rect x="188" y="82" width="424" height="278" rx="42" fill="url(#screw-v9-body)" stroke={C.border} strokeWidth="2"/>
       <ellipse cx="400" cy="360" rx="212" ry="46" fill={C.bg} stroke={C.cyan} strokeWidth="1.6"/>
       <line x1="400" x2="400" y1="88" y2="358" stroke={C.faint} strokeDasharray="8 10" opacity=".75"/>

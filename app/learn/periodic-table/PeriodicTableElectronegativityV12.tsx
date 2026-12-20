@@ -4,24 +4,24 @@ import React, { useMemo, useState } from "react";
 import * as katex from "katex";
 
 const T = {
-  bg: "#07131f",
-  panel: "#0d2030",
-  panel2: "#12283b",
-  panel3: "#172f45",
-  border: "#294a65",
-  text: "#f2f7fb",
-  dim: "#c1d0dc",
-  faint: "#7890a4",
-  cyan: "#63d5ea",
-  gold: "#f3c45e",
-  mint: "#81dfbc",
-  coral: "#f09174",
-  violet: "#c8a9ea",
-  blue: "#8bbcf0",
-  red: "#ff7b7b",
-  green: "#88e0a2",
-  serif: "Georgia, 'Iowan Old Style', 'Times New Roman', serif",
-  sans: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif",
+  bg: "#f4f8fd",
+  panel: "#eef5fa",
+  panel2: "#eaf2f9",
+  panel3: "#e7eff7",
+  border: "#9abbd6",
+  text: "#04090d",
+  dim: "#23323e",
+  faint: "#5b7387",
+  cyan: "#137c90",
+  gold: "#94690b",
+  mint: "#1d7454",
+  coral: "#80280e",
+  violet: "#341556",
+  blue: "#0f4074",
+  red: "#840000",
+  green: "#1f7739",
+  serif: "'Synergic Hand', Georgia, 'Iowan Old Style', 'Times New Roman', serif",
+  sans: "'Synergic Hand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif",
   mono: "'SFMono-Regular', Consolas, 'Liberation Mono', monospace",
 };
 
@@ -96,7 +96,7 @@ function FormulaCard({ title, tex, note, accent = T.cyan }: { title: string; tex
 }
 
 function TableX({ columns, rows, minWidth = 720, accent = T.cyan }: { columns: string[]; rows: React.ReactNode[][]; minWidth?: number; accent?: string }) {
-  return <div style={{ width: "100%", overflowX: "auto", border: `1px solid ${T.border}`, borderRadius: 13, margin: "11px 0" }}><table style={{ width: "100%", minWidth, borderCollapse: "collapse", fontFamily: T.sans, fontSize: 13.1 }}><thead><tr>{columns.map((c, ci) => <th key={`${c}-${ci}`} style={{ color: accent, padding: "9px 11px", textAlign: "left", borderBottom: `2px solid ${accent}`, textTransform: "uppercase", fontSize: 11.2, letterSpacing: .5, whiteSpace: "nowrap" }}>{c}</th>)}</tr></thead><tbody>{rows.map((r, ri) => <tr key={ri} style={{ background: ri % 2 ? "rgba(255,255,255,.018)" : "transparent" }}>{r.map((cell, ci) => <td key={ci} style={{ color: ci === 0 ? T.text : T.dim, fontWeight: ci === 0 ? 750 : 450, padding: "8px 11px", borderBottom: `1px solid ${T.border}`, verticalAlign: "top", lineHeight: 1.48 }}>{cell}</td>)}</tr>)}</tbody></table></div>;
+  return <div style={{ width: "100%", overflowX: "auto", border: `1px solid ${T.border}`, borderRadius: 13, margin: "11px 0" }}><table style={{ width: "100%", minWidth, borderCollapse: "collapse", fontFamily: T.sans, fontSize: 13.1 }}><thead><tr>{columns.map((c, ci) => <th key={`${c}-${ci}`} style={{ color: accent, padding: "9px 11px", textAlign: "left", borderBottom: `2px solid ${accent}`, textTransform: "uppercase", fontSize: 11.2, letterSpacing: .5, whiteSpace: "nowrap" }}>{c}</th>)}</tr></thead><tbody>{rows.map((r, ri) => <tr key={ri} style={{ background: ri % 2 ? "rgba(0,0,0,.018)" : "transparent" }}>{r.map((cell, ci) => <td key={ci} style={{ color: ci === 0 ? T.text : T.dim, fontWeight: ci === 0 ? 750 : 450, padding: "8px 11px", borderBottom: `1px solid ${T.border}`, verticalAlign: "top", lineHeight: 1.48 }}>{cell}</td>)}</tr>)}</tbody></table></div>;
 }
 
 function ReplayFigure({ title, caption, children }: { title: string; caption: string; children: (run: number) => React.ReactNode }) {
@@ -118,7 +118,7 @@ function BondPullSVG() {
   </svg>;
 }
 
-const HUD = { navy: "#0d1321", teal: "#00f0ff", gold: "#ffaa00", grid: "#16233a", dim: "#7d93b2" };
+const HUD = { navy: "#f3f6fa", teal: "#00f0ff", gold: "#ffaa00", grid: "#ebeff7", dim: "#4d6382" };
 
 function ElectronegativityTugOfWarSVG() {
   return (
@@ -132,7 +132,7 @@ function ElectronegativityTugOfWarSVG() {
       <rect x="0" y="0" width="800" height="450" fill={HUD.navy} />
       <rect x="0" y="0" width="800" height="450" fill="url(#hud-grid-en)" />
       <rect x="16" y="16" width="768" height="418" rx="14" fill="none" stroke={HUD.dim} strokeOpacity="0.5" strokeWidth="1" />
-      <text x="400" y="50" textAnchor="middle" className="hud-mono" fill="#eaf6ff" fontSize="18" fontWeight="700">BOND POLARITY // H–F ELECTRON-DENSITY MAP</text>
+      <text x="400" y="50" textAnchor="middle" className="hud-mono" fill="#000c15" fontSize="18" fontWeight="700">BOND POLARITY // H–F ELECTRON-DENSITY MAP</text>
 
       <g>
         <circle cx="220" cy="240" r="60" fill="none" stroke={HUD.teal} strokeWidth="1.5" strokeDasharray="3 4" opacity="0.5" />

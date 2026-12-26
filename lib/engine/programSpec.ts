@@ -177,6 +177,7 @@ export const AUTHORED_NOTES: Record<string, string> = {
  */
 export const JEE_ADVANCED_COMPLETE_NOTES_HUB = "/learn/jee-advanced/complete-notes";
 export const JEE_ADVANCED_COMPLETE_NOTES: Record<string, string> = {
+  "mole-concept": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/mole-concept`,
   "chemical-bonding": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/chemical-bonding`,
   "chemical-kinetics": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/chemical-kinetics`,
   "coordination-compounds": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/coordination-compounds`,

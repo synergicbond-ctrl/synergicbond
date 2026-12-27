@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { CanonicalChapterPage } from "@/components/notes/canonical";
+import { PHYSICAL_CHEMISTRY_CHAPTERS, PHYSICAL_CHEMISTRY_HUB } from "@/lib/notes/physicalChemistry";
 import { NotesCardGrid } from "./_cards";
 
 export const metadata: Metadata = {
   title: "JEE Advanced Complete Chapter Notes | Synergic Bond",
   description:
-    "Complete JEE Advanced chemistry notes: Mole Concept, Chemical Bonding, Chemical Kinetics, Solid State, Coordination Compounds, Isomerism, Alkanes, Alkenes, Alkynes, Aromatic Substitution, Elimination Reactions, Chemistry in Everyday Life, Surface Chemistry, Salt Analysis, Metallurgy, d- and f-Block, Polymers, Environmental Chemistry, Biomolecules and Alcohols, Phenols and Ethers, with step-wise mechanisms and interactive figures.",
+    "Complete JEE Advanced chemistry notes: 13 Physical Chemistry chapters with exercises, Chemical Bonding, Chemical Kinetics, Solid State, Coordination Compounds, Isomerism, Alkanes, Alkenes, Alkynes, Aromatic Substitution, Elimination Reactions, Chemistry in Everyday Life, Surface Chemistry, Salt Analysis, Metallurgy, d- and f-Block, Polymers, Environmental Chemistry, Biomolecules and Alcohols, Phenols and Ethers, with step-wise mechanisms and interactive figures.",
 };
 
 const B = "/learn/jee-advanced/complete-notes";
@@ -13,8 +14,7 @@ const B = "/learn/jee-advanced/complete-notes";
 const H = `${B}/hydrocarbons`;
 
 const CHAPTERS = [
-  { href: `${B}/mole-concept`, title: "Mole Concept", blurb: "The complete chapter: atomic and molar mass, laws of combination, percentage composition and formulas, stoichiometry, limiting reactant and yield, eudiometry, estimation of elements and concentration, with solved problems and a page-by-page book view." },
-  { href: `${B}/mole-concept-exercise`, title: "Mole Concept Exercise (420 Questions)", blurb: "420 JEE Advanced questions in 11 topics (single and multiple correct, assertion–reason, paragraph, matrix match, integer, numerical and subjective) and six marathon problems, with an answer key and step-by-step solutions." },
+  ...PHYSICAL_CHEMISTRY_CHAPTERS.map(({ slug, title, blurb }) => ({ href: `${PHYSICAL_CHEMISTRY_HUB}/${slug}`, title, blurb })),
   { href: `${B}/chemical-bonding`, title: "Chemical Bonding", blurb: "29 chapters: Lewis theory, lattice energy, Fajans' rules, VBT and hybridisation, VSEPR, back bonding, MOT, dipole moment, hydrogen bonding and the inert-pair effect, with interactive animations." },
   { href: `${B}/chemical-kinetics`, title: "Chemical Kinetics", blurb: "25 chapters and 78 practice questions: rate laws, integrated rate equations, complex reactions, collision and transition-state theory, mechanisms, enzyme and chain kinetics." },
   { href: `${B}/thermodynamics`, title: "Thermodynamics", blurb: "Animated 30-part course: systems and state functions, first law, enthalpy and Hess's law, entropy and the second law, Gibbs energy and spontaneity." },

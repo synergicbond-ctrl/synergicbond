@@ -4,6 +4,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { brotliCompress, gzip, constants as zlibConstants } from "node:zlib";
 import { getUserEntitlements } from "@/lib/access/entitlements";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { signinRedirect } from "@/lib/access/contentAccess";
 import { hasPremiumLearnAccess, type PremiumLearnChapter } from "@/lib/access/premiumLearnPolicy";
 
@@ -149,7 +150,11 @@ export function polishNotes(html: string, fileName: string): string {
 }
 
 async function prepare(absPath: string): Promise<PreparedFile> {
-  const raw = Buffer.from(polishNotes(await readFile(absPath, "utf8"), path.basename(absPath)), "utf8");
+  return prepareHtml(await readFile(absPath, "utf8"), path.basename(absPath));
+}
+
+async function prepareHtml(html: string, fileName: string): Promise<PreparedFile> {
+  const raw = Buffer.from(polishNotes(html, fileName), "utf8");
   const [br, gz] = await Promise.all([
     brotli(raw, {
       params: {
@@ -181,6 +186,10 @@ export async function sendHtmlFile(request: Request, absPath: string): Promise<R
   } catch {
     return new Response("Not found", { status: 404, headers: NO_STORE });
   }
+  return sendPrepared(request, file);
+}
+
+function sendPrepared(request: Request, file: PreparedFile): Response {
   const headers: Record<string, string> = {
     "Content-Type": "text/html; charset=utf-8",
     // Private: never stored by shared caches/CDN. The browser keeps it for an
@@ -204,11 +213,8 @@ export async function sendHtmlFile(request: Request, absPath: string): Promise<R
   return new Response(file.raw, { headers });
 }
 
-export async function serveGatedHtmlNotes(
-  request: Request,
-  file: string,
-  chapter: PremiumLearnChapter,
-): Promise<Response> {
+/** Null when the reader may see the chapter, otherwise the redirect to send. */
+async function premiumRedirect(request: Request, chapter: PremiumLearnChapter): Promise<Response | null> {
   const { pathname } = new URL(request.url);
   const { hasUser, keys } = await getUserEntitlements();
   if (!hasUser) {
@@ -217,5 +223,49 @@ export async function serveGatedHtmlNotes(
   if (!hasPremiumLearnAccess(keys, chapter)) {
     return Response.redirect(new URL(`/pricing?next=${encodeURIComponent(pathname)}`, request.url), 307);
   }
-  return sendHtmlFile(request, path.join(HTML_NOTES_DIR, file));
+  return null;
+}
+
+export async function serveGatedHtmlNotes(
+  request: Request,
+  file: string,
+  chapter: PremiumLearnChapter,
+): Promise<Response> {
+  return (await premiumRedirect(request, chapter)) ?? sendHtmlFile(request, path.join(HTML_NOTES_DIR, file));
+}
+
+// Files that must not be in the repository are kept in a private Supabase
+// Storage bucket and read with the service-role key after the premium check.
+// A copy is kept for ten minutes, so a newly uploaded version shows up soon.
+export const PREMIUM_FILES_BUCKET = "premium-files";
+const STORAGE_TTL_MS = 10 * 60 * 1000;
+const stored = new Map<string, { at: number; file: Promise<PreparedFile> }>();
+
+async function downloadStored(name: string): Promise<PreparedFile> {
+  const admin = createAdminClient();
+  if (!admin) throw new Error("storage is not configured");
+  const { data, error } = await admin.storage.from(PREMIUM_FILES_BUCKET).download(name);
+  if (error || !data) throw error ?? new Error("empty download");
+  return prepareHtml(await data.text(), name);
+}
+
+export async function serveGatedStoredHtml(
+  request: Request,
+  name: string,
+  chapter: PremiumLearnChapter,
+): Promise<Response> {
+  const redirect = await premiumRedirect(request, chapter);
+  if (redirect) return redirect;
+  let entry = stored.get(name);
+  if (!entry || Date.now() - entry.at > STORAGE_TTL_MS) {
+    entry = { at: Date.now(), file: downloadStored(name) };
+    stored.set(name, entry);
+  }
+  try {
+    return sendPrepared(request, await entry.file);
+  } catch (error) {
+    if (stored.get(name) === entry) stored.delete(name);
+    console.error(`premium file ${name}: download failed`, error);
+    return new Response("This page is not available right now.", { status: 503, headers: NO_STORE });
+  }
 }

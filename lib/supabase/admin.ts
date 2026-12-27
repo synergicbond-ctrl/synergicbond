@@ -1,8 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
 // ---------------------------------------------------------------------------
-// Service-role Supabase client — SERVER-ONLY, used exclusively by the Razorpay
-// webhook to write subscription rows. The webhook has no user session, so RLS
+// Service-role Supabase client — SERVER-ONLY, used by the Razorpay webhook to
+// write subscription rows, and by lib/notes/htmlNotes.ts to read premium files
+// from private Storage after the reader's access has been checked. The webhook has no user session, so RLS
 // (auth.uid()) would block it; the service role bypasses RLS by design.
 //
 // NEVER import this into a client component or a client-reachable path. Returns

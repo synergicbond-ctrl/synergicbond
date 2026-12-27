@@ -177,6 +177,13 @@ export const AUTHORED_NOTES: Record<string, string> = {
  */
 export const JEE_ADVANCED_COMPLETE_NOTES_HUB = "/learn/jee-advanced/complete-notes";
 export const JEE_ADVANCED_COMPLETE_NOTES: Record<string, string> = {
+  "mole-concept": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/physical-chemistry/mole-concept`,
+  "redox-reactions": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/physical-chemistry/redox-equivalent-titration`,
+  "atomic-structure": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/physical-chemistry/atomic-structure`,
+  "states-of-matter": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/physical-chemistry/gaseous-state`,
+  "solutions": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/physical-chemistry/liquid-solution`,
+  "chemical-equilibrium": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/physical-chemistry/chemical-equilibrium`,
+  "electrochemistry": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/physical-chemistry/electrochemistry`,
   "chemical-bonding": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/chemical-bonding`,
   "chemical-kinetics": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/chemical-kinetics`,
   "coordination-compounds": `${JEE_ADVANCED_COMPLETE_NOTES_HUB}/coordination-compounds`,
